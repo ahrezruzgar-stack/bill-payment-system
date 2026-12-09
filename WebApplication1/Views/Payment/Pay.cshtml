@@ -1,0 +1,64 @@
+<h2>Ödeme</h2>
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+<p>@ViewBag.BillType faturası: <strong>@ViewBag.amount ₺</strong></p>
+
+<form method="post" asp-action="Pay">
+    <input type="hidden" name="subscriberNo" value="@ViewBag.SubscriberNo" />
+    <input type="hidden" name="billType" value="@ViewBag.BillType" />
+    <input type="hidden" name="amount" value="@ViewBag.Amount" />
+    
+    <div>
+        <label>Kart Numarası</label><br />
+        <input id="cardNumber" name="cardNumber" maxlength="19" placeholder="4111 1111 1111 1111" />
+    </div>
+    <div>
+        <label>Son Kullanma (AA/YY)</label><br />
+        <input id="expiry" name="expiry" placeholder="12/28" maxlength="5" />
+    </div>
+    <div>
+        <label>CVV</label><br />
+        <input name="cvv" type="password" maxlength="4" />
+    </div>
+
+    <button type="submit">Öde</button>
+    
+</form>
+<script>
+
+
+
+const kart = document.getElementById("cardNumber");
+
+kart.addEventListener("input", function () {
+    let yazi = kart.value.replaceAll(" ", "");
+    let yeni = "";
+
+    for (let i = 0; i < yazi.length; i++) {
+        if (i == 4 || i == 8 || i == 12) {
+            yeni = yeni + " ";
+        }
+        yeni = yeni + yazi[i];
+    }
+
+    kart.value = yeni;
+});
+
+const tarih = document.getElementById("expiry");
+
+tarih.addEventListener("input", function () {
+    let yazi = tarih.value.replaceAll("/", "");
+    let yeni = "";
+
+    for (let i = 0; i < yazi.length; i++) {
+        if (i == 2) {
+            yeni = yeni + "/";
+        }
+        yeni = yeni + yazi[i];
+    }
+
+    tarih.value = yeni;
+});
+</script>

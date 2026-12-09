@@ -1,0 +1,22 @@
+@model List<WebApplication1.Models.Payment>
+
+<h2>Ödeme Geçmişi</h2>
+
+<table class="table">
+    <tr>
+        <th>Tarih</th><th>Abone No</th><th>Tür</th>
+        <th>Tutar</th><th>Kart</th><th>Makbuz No</th><th></th>
+    </tr>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.PaidAt.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>@p.SubscriberNo</td>
+            <td>@p.BillType</td>
+            <td>@p.Amount ₺</td>
+            <td>**** @p.CardLast4</td>
+            <td>@p.ReceiptNo</td>
+            <td><a asp-action="Receipt" asp-route-id="@p.Id">PDF</a></td>
+        </tr>
+    }
+</table>
