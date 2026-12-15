@@ -22,6 +22,7 @@ public class PaymentController : Controller
         _receipts = receipts;
     }
 
+    [HttpGet]
     public IActionResult Pay(string subscriberNo, string billType, decimal amount)
     {
         ViewBag.SubscriberNo = subscriberNo;
@@ -32,11 +33,14 @@ public class PaymentController : Controller
 
     [HttpPost]
     public async Task<IActionResult> Pay(string subscriberNo, string billType, decimal amount,
-                                         string cardNumber, string expiry, string cvv)
+                                         [FromForm] string? cardNumber, [FromForm] string? expiry, [FromForm] string? cvv)
     {
-        if (!_validator.IsValid(cardNumber))
+        var digits = (cardNumber ?? "").Replace(" ", "").Replace("-", "");
+        var error = _validator.Validate(digits, expiry, cvv);
+
+        if (error != null)
         {
-            ViewBag.Error = "Kart numarası geçersiz.";
+            ViewBag.Error = error;
             ViewBag.SubscriberNo = subscriberNo;
             ViewBag.BillType = billType;
             ViewBag.Amount = amount;
@@ -48,8 +52,6 @@ public class PaymentController : Controller
         using var tx = await _db.Database.BeginTransactionAsync();
         try
         {
-            var digits = cardNumber.Replace(" ", "").Replace("-", "");
-
             var payment = new Payment
             {
                 SubscriberNo = subscriberNo,

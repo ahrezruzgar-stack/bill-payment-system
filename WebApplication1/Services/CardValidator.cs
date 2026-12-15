@@ -1,30 +1,46 @@
+using System.Text.RegularExpressions;
+
 namespace WebApplication1.Services;
 
 public class CardValidator
 {
+    public string? ValidateExpiry(string? expiry)
+    {
+        if (expiry is null || !Regex.IsMatch(expiry, @"\A(0[1-9]|1[0-2])/[0-9]{2}\z"))
+            return "Geçerli bir son kullanma tarihi giriniz.";
+
+        var month = int.Parse(expiry[..2]);
+        var year = 2000 + int.Parse(expiry[3..]);
+        var today = DateTime.Today;
+        if (year < today.Year || (year == today.Year && month < today.Month))
+            return "Kartınızın son kullanma tarihi geçmiştir.";
+
+        return null;
+    }
+
+    public string? Validate(string digits, string? expiry, string? cvv)
+    {
+        if (!IsValid(digits))
+            return "Kart numarası geçersiz.";
+
+        var error = ValidateExpiry(expiry);
+        if (error != null)
+            return error;
+
+        var amex = digits.StartsWith("34", StringComparison.Ordinal) ||
+                   digits.StartsWith("37", StringComparison.Ordinal);
+        int length = amex ? 4 : 3;
+        if (cvv == null || cvv.Length != length || !cvv.All(char.IsAsciiDigit))
+            return $"CVV {length} rakamdan oluşmalıdır.";
+
+        return null;
+    }
+
     public bool IsValid(string cardNumber)
     {    
-        if(cardNumber == null)
-        {
+        if (cardNumber == null || cardNumber.Length is < 13 or > 19 ||
+            !cardNumber.All(char.IsAsciiDigit))
             return false;
-        }
-        // 1. Boşluk ve tireleri temizliyoruz
-        string clean = "";
-        for(int i = 0; i < cardNumber.Length ; i++)
-        {
-            if(cardNumber[i] != ' ' && cardNumber[i] != '-')
-            
-                clean = clean + cardNumber[i];
-            
-        }
-        cardNumber = clean;
-        // 2. Sadece rakam olmalı, en az 13 hane
-        if (cardNumber.Length < 13)
-            return false;
-
-        for(int i = 0; i < cardNumber.Length ; i++){
-        if(cardNumber[i] < '0' || cardNumber[i] > '9'){
-        return false;}}
 
         int sum = 0;
         bool doubleIt = false;

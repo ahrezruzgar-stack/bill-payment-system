@@ -1,64 +1,83 @@
 <h2>Ödeme</h2>
-@if (ViewBag.Error != null)
-{
-    <p style="color:red">@ViewBag.Error</p>
-}
+<p id="paymentError" role="alert" class="text-danger">@ViewBag.Error</p>
 <p>@ViewBag.BillType faturası: <strong>@ViewBag.amount ₺</strong></p>
 
-<form method="post" asp-action="Pay">
+<form id="paymentForm" method="post" asp-action="Pay" autocomplete="off">
     <input type="hidden" name="subscriberNo" value="@ViewBag.SubscriberNo" />
     <input type="hidden" name="billType" value="@ViewBag.BillType" />
     <input type="hidden" name="amount" value="@ViewBag.Amount" />
     
     <div>
-        <label>Kart Numarası</label><br />
-        <input id="cardNumber" name="cardNumber" maxlength="19" placeholder="4111 1111 1111 1111" />
+        <label for="cardNumber">Kart Numarası</label><br />
+        <input id="cardNumber" name="cardNumber" inputmode="numeric" placeholder="4111 1111 1111 1111" />
     </div>
     <div>
-        <label>Son Kullanma (AA/YY)</label><br />
-        <input id="expiry" name="expiry" placeholder="12/28" maxlength="5" />
+        <label for="expiry">Son Kullanma (AA/YY)</label><br />
+        <input id="expiry" name="expiry" inputmode="numeric" placeholder="12/30" />
     </div>
     <div>
-        <label>CVV</label><br />
-        <input name="cvv" type="password" maxlength="4" />
+        <label for="cvv">CVV</label><br />
+        <input id="cvv" name="cvv" type="password" inputmode="numeric" />
     </div>
 
     <button type="submit">Öde</button>
     
 </form>
 <script>
-
-
-
 const kart = document.getElementById("cardNumber");
+const expiry = document.getElementById("expiry");
+const cvv = document.getElementById("cvv");
+const digits = value => value.replace(/[^0-9]/g, "");
+const cvvLength = () => /^3[47]/.test(kart.value) ? 4 : 3;
 
-kart.addEventListener("input", function () {
-    let yazi = kart.value.replaceAll(" ", "");
-    let yeni = "";
+function formatInput(field, limit, format) {
+    // Include the adjacent digit when deleting an automatic separator.
+    field.addEventListener("beforeinput", event => {
+        const pos = field.selectionStart;
+        if (pos !== field.selectionEnd) return;
+        if (event.inputType === "deleteContentBackward" && /[ /]/.test(field.value[pos - 1]))
+            field.setSelectionRange(pos - 2, pos);
+        if (event.inputType === "deleteContentForward" && /[ /]/.test(field.value[pos]))
+            field.setSelectionRange(pos, pos + 2);
+    });
 
-    for (let i = 0; i < yazi.length; i++) {
-        if (i == 4 || i == 8 || i == 12) {
-            yeni = yeni + " ";
-        }
-        yeni = yeni + yazi[i];
-    }
+    field.addEventListener("input", () => {
+        const prefix = digits(field.value.slice(0, field.selectionStart));
+        const value = digits(field.value).slice(0, limit());
+        field.value = format(value);
+        const pos = format(prefix.slice(0, value.length)).length;
+        field.setSelectionRange(pos, pos);
+    });
+}
 
-    kart.value = yeni;
+formatInput(kart, () => 19, value => value.replace(/([0-9]{4})(?=[0-9])/g, "$1 "));
+formatInput(expiry, () => 4, value => value.replace(/^([0-9]{2})(?=[0-9])/, "$1/"));
+formatInput(cvv, cvvLength, value => value);
+kart.addEventListener("input", () => {
+    if (cvv.value.length > cvvLength()) cvv.value = "";
 });
 
-const tarih = document.getElementById("expiry");
+function validateCardDetails() {
+    if (!/^(0[1-9]|1[0-2])\/[0-9]{2}$/.test(expiry.value))
+        return "Geçerli bir son kullanma tarihi giriniz.";
 
-tarih.addEventListener("input", function () {
-    let yazi = tarih.value.replaceAll("/", "");
-    let yeni = "";
+    const month = Number(expiry.value.slice(0, 2));
+    const year = 2000 + Number(expiry.value.slice(3));
+    const today = new Date();
+    if (year < today.getFullYear() || (year === today.getFullYear() && month < today.getMonth() + 1))
+        return "Kartınızın son kullanma tarihi geçmiştir.";
 
-    for (let i = 0; i < yazi.length; i++) {
-        if (i == 2) {
-            yeni = yeni + "/";
-        }
-        yeni = yeni + yazi[i];
-    }
+    if (cvv.value.length !== cvvLength() || !/^[0-9]+$/.test(cvv.value))
+        return "CVV " + cvvLength() + " rakamdan oluşmalıdır.";
+}
 
-    tarih.value = yeni;
+document.getElementById("paymentForm").addEventListener("submit", function (event) {
+    const error = validateCardDetails();
+    if (!error) return;
+
+    event.preventDefault();
+    document.getElementById("paymentError").textContent = error;
+    kart.value = expiry.value = cvv.value = "";
+    kart.focus();
 });
 </script>
