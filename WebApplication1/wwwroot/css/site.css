@@ -1,3 +1,22 @@
+:root {
+  --payora-navy: #16324F;
+  --payora-dark: #10263D;
+  --payora-teal: #0D9488;
+  --payora-success: #15803D;
+  --payora-bg: #F5F7FA;
+  --payora-white: #FFFFFF;
+  --payora-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --payora-radius: 10px;
+  --payora-shadow: 0 2px 12px rgb(16 38 61 / 5%);
+  --payora-space: 8px;
+  --payora-gap: 16px;
+  --payora-transition: 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --payora-transition: 0s; }
+}
+
 html {
   font-size: 14px;
 }
@@ -12,15 +31,6 @@ html {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
-}
-
-body {
-  margin-bottom: 60px;
-}
-
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
@@ -28,4 +38,12 @@ body {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+.payora-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--payora-bg);
 }

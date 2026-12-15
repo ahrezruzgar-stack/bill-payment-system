@@ -1,50 +1,97 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var links = new[]
+    {
+        (Controller: "Home", Action: "Index", Label: "Ana Sayfa"),
+        (Controller: "Bill", Action: "Index", Label: "Fatura Sorgula"),
+        (Controller: "Payment", Action: "History", Label: "Ödeme Geçmişi")
+    };
+    var current = links.FirstOrDefault(link => link.Controller == controller && link.Action == action);
+    var title = current.Label ?? (action switch
+    {
+        "Pay" => "Ödeme",
+        "Privacy" => "Gizlilik",
+        "Error" => "Hata",
+        _ => ViewData["Title"]?.ToString() ?? "Ana Sayfa"
+    });
+}
+<!DOCTYPE html>
+<html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Ana Sayfa</title>
+    <title>@title | Payora</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/favicon.svg" asp-append-version="true" />
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebApplication1.styles.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Bill" asp-action="Index">Fatura Sorgula</a>
-                        </li>
-                        <li class="nav-item">
-                             <a class="nav-link text-dark" asp-controller="Payment" asp-action="History">Ödeme Geçmişi</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark">İletişim</a>
-                        </li>
-                    </ul>
+<body class="payora-shell">
+    <a class="visually-hidden-focusable skip-content" href="#main-content">İçeriğe geç</a>
+    <header class="payora-header">
+        <nav class="container navbar navbar-expand-lg" aria-label="Ana menü">
+            <a class="payora-brand" asp-controller="Home" asp-action="Index" aria-label="Payora ana sayfa">
+                <img src="~/images/payora.svg" asp-append-version="true" width="44" height="44" alt="" />
+                <span>Payora<small lang="en">Bill Payment System</small></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#payora-menu"
+                    aria-controls="payora-menu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="payora-menu">
+                <div class="navbar-nav">
+                    @foreach (var link in links)
+                    {
+                        <a asp-controller="@link.Controller" asp-action="@link.Action"
+                           aria-current="@(current == link ? "page" : null)">@link.Label</a>
+                    }
+                    <button type="button" data-bs-toggle="modal" data-bs-target="#contact-info" aria-haspopup="dialog">İletişim</button>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
+    <main id="main-content" tabindex="-1" class="container pb-3">
+        @RenderBody()
+    </main>
+    <footer class="payora-footer">
         <div class="container">
-            &copy; 2026 - WebApplication1 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <div class="footer-row">
+                <div>
+                    <a class="payora-brand" asp-controller="Home" asp-action="Index" aria-label="Payora ana sayfa">
+                        <img src="~/images/payora-light.svg" asp-append-version="true" width="33" height="33" alt="" />
+                        Payora
+                    </a>
+                    <p>Faturalarınız, tek noktada.</p>
+                </div>
+                <nav aria-label="Alt menü">
+                    @foreach (var link in links)
+                    {
+                        <a asp-controller="@link.Controller" asp-action="@link.Action">@link.Label</a>
+                    }
+                    <a asp-controller="Home" asp-action="Privacy">Gizlilik</a>
+                </nav>
+            </div>
+            <div class="footer-meta">
+                <span>© @DateTime.Now.Year Payora | Bill Payment System</span>
+                <span>Çukurova Üniversitesi • Bilgisayar Mühendisliği</span>
+                <span lang="en">CEN317 Engineering Design</span>
+            </div>
+            <p class="disclaimer">Bu uygulama eğitim amaçlı bir simülasyondur. Gerçek ödeme işlemi gerçekleştirilmez.</p>
         </div>
     </footer>
+    <div class="modal fade" id="contact-info" tabindex="-1" aria-labelledby="contact-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="contact-title">İletişim</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body">Payora, Çukurova Üniversitesi Bilgisayar Mühendisliği bölümünde geliştirilen bir CEN317 projesidir. Henüz bir iletişim adresi paylaşılmadı.</div>
+            </div>
+        </div>
+    </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

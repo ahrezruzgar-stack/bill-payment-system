@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>Payora</title>
+  
+  <path fill="#16324F" d="M5 44V8a4 4 0 0 1 4-4h16a16 16 0 0 1 15 10l-7 7a8 8 0 0 0-8-9H14v25l-7 7Z"/>
+  <path fill="none" stroke="#0D9488" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="m21 26 6 6 15-15"/>
+</svg>
