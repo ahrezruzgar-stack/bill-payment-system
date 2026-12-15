@@ -24,7 +24,7 @@
                    asp-controller="Payment" asp-action="Pay"
                    asp-route-subscriberNo="@b.SubscriberNo"
                    asp-route-billType="@b.Type"
-                   asp-route-amount="@b.Amount">Öde</a>
+                   asp-route-amount="@b.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture)">Öde</a>
             </td>
         </tr>
     }
