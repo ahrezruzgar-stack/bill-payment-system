@@ -1,0 +1,45 @@
+@using System.Globalization
+@model WebApplication1.Models.Payment
+@{
+    ViewData["Title"] = "Ödeme Başarılı";
+    var tr = CultureInfo.GetCultureInfo("tr-TR");
+    var lastFour = Model.CardLast4 is { Length: 4 } && Model.CardLast4.All(char.IsAsciiDigit)
+        ? Model.CardLast4 : "****";
+}
+<link rel="stylesheet" href="~/css/payment-success.css" asp-append-version="true" />
+
+<article class="payment-success" lang="tr" aria-labelledby="success-title">
+    <header>
+        <svg class="confirmation-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M12 24l8 8 16-17" fill="none" stroke="currentColor"
+                  stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <h1 id="success-title">Ödemeniz Başarıyla Gerçekleşti</h1>
+        <p>Fatura ödemeniz başarıyla tamamlandı.</p>
+    </header>
+
+    <div class="paid-amount">
+        Ödenen Tutar
+        <strong>@Model.Amount.ToString("N2", tr) TL</strong>
+    </div>
+
+    <dl>
+        <div><dt>Makbuz Numarası</dt><dd>@Model.ReceiptNo</dd></div>
+        <div><dt>Abone Numarası</dt><dd>@Model.SubscriberNo</dd></div>
+        <div><dt>Fatura Türü</dt><dd>@Model.BillType</dd></div>
+        <div><dt>Ödeme Tarihi</dt><dd>@Model.PaidAt.ToString("dd.MM.yyyy", tr)</dd></div>
+        <div><dt>Ödeme Saati</dt><dd>@Model.PaidAt.ToString("HH:mm:ss", tr)</dd></div>
+        <div><dt>Kart Bilgisi</dt><dd>**** **** **** @lastFour</dd></div>
+    </dl>
+
+    <a class="receipt-download" asp-action="DownloadReceipt" asp-route-receiptNo="@Model.ReceiptNo">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Dijital Makbuzu İndir (PDF)
+    </a>
+    <a class="history-link" asp-action="History">Ödeme Geçmişine Git</a>
+    <a asp-controller="Bill" asp-action="Index">Yeni Fatura Sorgula</a>
+    <footer>Bu işlem bir simülasyon ortamında gerçekleştirilmiştir.</footer>
+</article>

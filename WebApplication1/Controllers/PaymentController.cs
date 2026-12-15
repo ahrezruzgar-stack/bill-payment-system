@@ -94,11 +94,24 @@ if (!response.IsSuccessStatusCode)
     }
 
     [HttpGet]
+    public async Task<IActionResult> Success(string receiptNo)
+    {
+        var payment = await FindByReceiptNoAsync(receiptNo);
+        return payment == null ? NotFound() : View(payment);
+    }
+
+    [HttpGet]
     public async Task<IActionResult> DownloadReceipt(string receiptNo)
+    {
+        var payment = await FindByReceiptNoAsync(receiptNo);
+        return payment == null ? NotFound() : ReceiptFile(payment, download: true);
+    }
+
+    private async Task<Payment?> FindByReceiptNoAsync(string? receiptNo)
     {
         if (string.IsNullOrWhiteSpace(receiptNo) || receiptNo.Length > 80 ||
             receiptNo.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '-' && c != '_'))
-            return NotFound();
+            return null;
 
         // ReceiptNo has no unique constraint. Never choose between ambiguous matches.
         var matches = await _db.Payments.AsNoTracking()
@@ -106,7 +119,7 @@ if (!response.IsSuccessStatusCode)
             .Take(2)
             .ToListAsync();
 
-        return matches.Count == 1 ? ReceiptFile(matches[0], download: true) : NotFound();
+        return matches.Count == 1 ? matches[0] : null;
     }
 
     private IActionResult ReceiptFile(Payment payment, bool download)
