@@ -145,11 +145,26 @@ if (!response.IsSuccessStatusCode)
         Response.Headers.ContentDisposition = "inline";
         return File(pdf, "application/pdf");
     }
-    public async Task<IActionResult> History()
+
+    [HttpGet]
+    public async Task<IActionResult> History(string? subscriberNo = null, string? billType = null)
     {
-        var payment = await _db.Payments
-        .OrderByDescending(p => p.PaidAt)
-        .ToListAsync();
-        return View(payment);  
+        subscriberNo = subscriberNo?.Trim();
+        billType = billType?.Trim();
+        var history = _db.Payments.AsNoTracking();
+        IQueryable<Payment> query = history;
+
+        if (!string.IsNullOrEmpty(subscriberNo))
+            query = query.Where(p => p.SubscriberNo == subscriberNo);
+        if (!string.IsNullOrEmpty(billType))
+            query = query.Where(p => p.BillType == billType);
+
+        var payments = await query.OrderByDescending(p => p.PaidAt).ToListAsync();
+        ViewData["SubscriberNo"] = subscriberNo;
+        ViewData["BillType"] = billType;
+        ViewData["NoMatches"] = payments.Count == 0 &&
+            (!string.IsNullOrEmpty(subscriberNo) || !string.IsNullOrEmpty(billType)) &&
+            await history.AnyAsync();
+        return View(payments);
     }
 }
