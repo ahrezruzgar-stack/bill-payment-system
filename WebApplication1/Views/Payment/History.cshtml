@@ -83,7 +83,7 @@
                                     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z" /><circle cx="12" cy="12" r="3" /></svg>
                                     Görüntüle
                                 </a>
-                                <a asp-action="DownloadReceipt" asp-route-id="@p.Id" aria-label="PDF İndir, @p.ReceiptNo">
+                                <a asp-action="DownloadReceipt" asp-route-receiptNo="@p.ReceiptNo" aria-label="PDF İndir, @p.ReceiptNo">
                                     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg>
                                     PDF İndir
                                 </a>

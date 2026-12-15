@@ -11,7 +11,7 @@ public class PaymentController : Controller
     private readonly AppDbContext _db;
     private readonly CardValidator _validator;
     private readonly HttpClient _http;
-    private readonly ReceiptService _receipts;
+    private readonly IReceiptService _receipts;
     private readonly ILogger<PaymentController> _logger;
 
     public PaymentController(AppDbContext db, CardValidator validator,
@@ -87,16 +87,30 @@ if (!response.IsSuccessStatusCode)
     }
 
     [HttpGet]
-    public Task<IActionResult> Receipt(int id) => ReceiptFile(id, download: false);
-
-    [HttpGet]
-    public Task<IActionResult> DownloadReceipt(int id) => ReceiptFile(id, download: true);
-
-    private async Task<IActionResult> ReceiptFile(int id, bool download)
+    public async Task<IActionResult> Receipt(int id)
     {
         var payment = await _db.Payments.FindAsync(id);
-        if (payment == null) return NotFound();
+        return payment == null ? NotFound() : ReceiptFile(payment, download: false);
+    }
 
+    [HttpGet]
+    public async Task<IActionResult> DownloadReceipt(string receiptNo)
+    {
+        if (string.IsNullOrWhiteSpace(receiptNo) || receiptNo.Length > 80 ||
+            receiptNo.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '-' && c != '_'))
+            return NotFound();
+
+        // ReceiptNo has no unique constraint. Never choose between ambiguous matches.
+        var matches = await _db.Payments.AsNoTracking()
+            .Where(p => p.ReceiptNo == receiptNo)
+            .Take(2)
+            .ToListAsync();
+
+        return matches.Count == 1 ? ReceiptFile(matches[0], download: true) : NotFound();
+    }
+
+    private IActionResult ReceiptFile(Payment payment, bool download)
+    {
         byte[] pdf;
         try
         {
@@ -113,12 +127,7 @@ if (!response.IsSuccessStatusCode)
         }
 
         if (download)
-        {
-            var safeNumber = new string(payment.ReceiptNo
-                .Where(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_').Take(80).ToArray());
-            if (safeNumber.Length == 0) safeNumber = payment.Id.ToString();
-            return File(pdf, "application/pdf", $"Makbuz-{safeNumber}.pdf");
-        }
+            return File(pdf, "application/pdf", $"Makbuz-{payment.ReceiptNo}.pdf");
 
         Response.Headers.ContentDisposition = "inline";
         return File(pdf, "application/pdf");
