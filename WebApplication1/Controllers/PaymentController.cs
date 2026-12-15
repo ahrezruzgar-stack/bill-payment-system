@@ -12,14 +12,17 @@ public class PaymentController : Controller
     private readonly CardValidator _validator;
     private readonly HttpClient _http;
     private readonly ReceiptService _receipts;
+    private readonly ILogger<PaymentController> _logger;
 
     public PaymentController(AppDbContext db, CardValidator validator,
-                             IHttpClientFactory factory, ReceiptService receipts)
+                             IHttpClientFactory factory, ReceiptService receipts,
+                             ILogger<PaymentController> logger)
     {
         _db = db;
         _validator = validator;
         _http = factory.CreateClient("mock");
         _receipts = receipts;
+        _logger = logger;
     }
 
     [HttpGet]
@@ -83,12 +86,41 @@ if (!response.IsSuccessStatusCode)
         }
     }
 
-    public async Task<IActionResult> Receipt(int id)
+    [HttpGet]
+    public Task<IActionResult> Receipt(int id) => ReceiptFile(id, download: false);
+
+    [HttpGet]
+    public Task<IActionResult> DownloadReceipt(int id) => ReceiptFile(id, download: true);
+
+    private async Task<IActionResult> ReceiptFile(int id, bool download)
     {
         var payment = await _db.Payments.FindAsync(id);
         if (payment == null) return NotFound();
 
-        var pdf = _receipts.Create(payment);
+        byte[] pdf;
+        try
+        {
+            pdf = _receipts.Create(payment);
+        }
+        catch (Exception ex)
+        {
+            // QuestPDF exception messages can include text from the document.
+            _logger.LogError("Receipt generation failed ({ErrorType}), trace {TraceId}",
+                ex.GetType().Name, HttpContext.TraceIdentifier);
+            Response.StatusCode = StatusCodes.Status500InternalServerError;
+            return Content("Makbuz oluşturulamadı. Ödemeniz kayıtlıdır. Lütfen daha sonra Ödeme Geçmişi sayfasından tekrar deneyin.",
+                "text/plain; charset=utf-8");
+        }
+
+        if (download)
+        {
+            var safeNumber = new string(payment.ReceiptNo
+                .Where(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_').Take(80).ToArray());
+            if (safeNumber.Length == 0) safeNumber = payment.Id.ToString();
+            return File(pdf, "application/pdf", $"Makbuz-{safeNumber}.pdf");
+        }
+
+        Response.Headers.ContentDisposition = "inline";
         return File(pdf, "application/pdf");
     }
     public async Task<IActionResult> History()
