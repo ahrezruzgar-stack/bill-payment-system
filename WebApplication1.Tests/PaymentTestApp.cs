@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Json;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.TestHost;
@@ -8,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using WebApplication1.Controllers;
 using WebApplication1.Data;
+using WebApplication1.Models;
 using WebApplication1.Services;
 
 namespace WebApplication1.Tests;
@@ -65,6 +67,8 @@ public abstract class PaymentTestApp : IAsyncLifetime
         public AppDbContext Database { private get; set; } = null!;
         public HttpStatusCode Status { get; set; } = HttpStatusCode.OK;
         public bool Disconnect { get; set; }
+        public bool SimulateTimeout { get; set; }
+        public List<Bill> Bills { get; set; } = [];
         public List<string> Requests { get; } = [];
         public bool SawPendingPayment { get; private set; }
 
@@ -73,13 +77,20 @@ public abstract class PaymentTestApp : IAsyncLifetime
         {
             Requests.Add($"{request.Method} {request.RequestUri!.AbsolutePath}");
             // Read SQLite inside the application's transaction, before responding.
-            SawPendingPayment = Database.Database.CurrentTransaction != null &&
+            SawPendingPayment = request.Method == HttpMethod.Post &&
+                Database.Database.CurrentTransaction != null &&
                 await Database.Payments.AsNoTracking().AnyAsync(cancellationToken);
 
             if (Disconnect)
                 throw new HttpRequestException("Simulated connection failure");
 
-            return new HttpResponseMessage(Status);
+            if (SimulateTimeout)
+                throw new TaskCanceledException("Simulated provider timeout", new TimeoutException());
+
+            var response = new HttpResponseMessage(Status);
+            if (request.Method == HttpMethod.Get && Status == HttpStatusCode.OK)
+                response.Content = JsonContent.Create(Bills);
+            return response;
         }
     }
 }
