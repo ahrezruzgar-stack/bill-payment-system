@@ -1,6 +1,22 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Gizlilik";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<article class="project-info mx-auto my-4 p-4 p-md-5 bg-white rounded-4 border">
+    <h1 class="h2 fw-bold mb-3">Gizlilik</h1>
+    <p>Payora, Çukurova Üniversitesi’nde eğitim ve tanıtım amacıyla geliştirilen bir fatura ödeme simülasyonudur.
+        Uygulamada gerçek ödeme yapılmaz ve kartınızdan para çekilmez.</p>
+
+    <h2 class="h5 fw-bold mt-4">Hangi kart bilgilerini kullanmalıyım?</h2>
+    <p><strong>Yalnızca kurgusal test kartı bilgilerini kullanın.</strong>
+        Gerçek kart numaranızı, son kullanma tarihinizi veya güvenlik kodunuzu (CVV) girmeyin.</p>
+
+    <h2 class="h5 fw-bold mt-4">Ödeme kaydında hangi bilgiler bulunur?</h2>
+    <p>Payora, tamamlanan simülasyon işlemlerini SQLite veritabanında saklar.
+        Her ödeme kaydında abone numarası, fatura türü, tutar, ödeme tarihi ve saati ile makbuz numarası bulunur.</p>
+
+    <h2 class="h5 fw-bold mt-4">Kart bilgileri nasıl gösterilir?</h2>
+    <p class="mb-0">Kart bilgilerinden yalnızca kart numarasının son dört hanesi ödeme kaydına yazılır.
+        Ödeme geçmişinde ve PDF makbuzunda diğer haneler maskelenir.
+        Uygulama, CVV kodunu ve son kullanma tarihini doğrulama için kullanır ve bu bilgileri ödeme veritabanına kaydetmez.</p>
+</article>

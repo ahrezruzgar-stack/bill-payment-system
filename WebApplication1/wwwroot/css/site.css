@@ -40,6 +40,12 @@ html {
   text-align: start;
 }
 
+.project-info {
+  max-width: 760px;
+  color: var(--payora-navy);
+  box-shadow: var(--payora-shadow);
+}
+
 .payora-shell {
     display: flex;
     flex-direction: column;

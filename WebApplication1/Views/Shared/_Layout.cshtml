@@ -5,7 +5,8 @@
     {
         (Controller: "Home", Action: "Index", Label: "Ana Sayfa"),
         (Controller: "Bill", Action: "Index", Label: "Fatura Sorgula"),
-        (Controller: "Payment", Action: "History", Label: "Ödeme Geçmişi")
+        (Controller: "Payment", Action: "History", Label: "Ödeme Geçmişi"),
+        (Controller: "Home", Action: "Contact", Label: "İletişim")
     };
     var current = links.FirstOrDefault(link => link.Controller == controller && link.Action == action);
     var title = current.Label ?? (action switch
@@ -47,7 +48,6 @@
                         <a asp-controller="@link.Controller" asp-action="@link.Action"
                            aria-current="@(current == link ? "page" : null)">@link.Label</a>
                     }
-                    <button type="button" data-bs-toggle="modal" data-bs-target="#contact-info" aria-haspopup="dialog">İletişim</button>
                 </div>
             </div>
         </nav>
@@ -70,7 +70,8 @@
                     {
                         <a asp-controller="@link.Controller" asp-action="@link.Action">@link.Label</a>
                     }
-                    <a asp-controller="Home" asp-action="Privacy">Gizlilik</a>
+                    <a asp-controller="Home" asp-action="Privacy"
+                       aria-current="@(controller == "Home" && action == "Privacy" ? "page" : null)">Gizlilik</a>
                 </nav>
             </div>
             <div class="footer-meta">
@@ -81,17 +82,6 @@
             <p class="disclaimer">Bu uygulama eğitim amaçlı bir simülasyondur. Gerçek ödeme işlemi gerçekleştirilmez.</p>
         </div>
     </footer>
-    <div class="modal fade" id="contact-info" tabindex="-1" aria-labelledby="contact-title" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2 class="modal-title fs-5" id="contact-title">İletişim</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
-                </div>
-                <div class="modal-body">Payora, Çukurova Üniversitesi Bilgisayar Mühendisliği bölümünde geliştirilen bir CEN317 projesidir. Henüz bir iletişim adresi paylaşılmadı.</div>
-            </div>
-        </div>
-    </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

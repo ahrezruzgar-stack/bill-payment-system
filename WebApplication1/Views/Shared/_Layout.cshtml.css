@@ -34,7 +34,7 @@
     color: inherit;
 }
 .navbar-nav { gap: 4px; }
-.navbar-nav ::deep a, .navbar-nav button, .navbar-toggler {
+.navbar-nav ::deep a, .navbar-toggler {
     background: transparent;
     color: var(--payora-navy);
     border: 0;
@@ -46,7 +46,7 @@
     transition: background-color var(--payora-transition), color var(--payora-transition);
 }
 .navbar-toggler { border: 1px solid #dbe4ec; padding: 10px; }
-.navbar-nav ::deep a:hover, .navbar-nav button:hover, .navbar-toggler:hover { background: #eff5f8; }
+.navbar-nav ::deep a:hover, .navbar-toggler:hover { background: #eff5f8; }
 .navbar-nav ::deep a[aria-current="page"] {
     background: #e0f5f1;
     color: #09675f;
@@ -73,7 +73,8 @@
 .payora-footer p { margin: 5px 0 0; }
 .payora-footer nav { gap: 24px; color: #edf4fa; font-weight: 500; }
 .payora-footer nav ::deep a { padding-block: 10px; transition: color var(--payora-transition); }
-.payora-footer nav ::deep a:hover { color: #65e0cf; text-decoration: underline; text-underline-offset: 4px; }
+.payora-footer nav ::deep a:hover,
+.payora-footer nav ::deep a[aria-current="page"] { color: #65e0cf; text-decoration: underline; text-underline-offset: 4px; }
 .footer-meta {
     border-top: 1px solid #ffffff26;
     margin-top: 18px;
