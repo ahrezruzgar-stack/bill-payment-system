@@ -58,7 +58,7 @@ public class PaymentTransactionTests : PaymentTestApp
     {
         ["subscriberNo"] = "001221",
         ["billType"] = "Elektrik",
-        ["amount"] = 350.75m.ToString(CultureInfo.CurrentCulture),
+        ["amount"] = "350,75",
         ["cardNumber"] = "4111111111111111",
         ["expiry"] = "12/99",
         ["cvv"] = "001"

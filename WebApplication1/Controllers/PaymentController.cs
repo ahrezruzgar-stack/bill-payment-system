@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc;
 using WebApplication1.Data;
 using WebApplication1.Models;
@@ -8,6 +9,7 @@ namespace WebApplication1.Controllers;
 
 public class PaymentController : Controller
 {
+    private readonly IStringLocalizer<Shared> L;
     private readonly AppDbContext _db;
     private readonly CardValidator _validator;
     private readonly HttpClient _http;
@@ -16,6 +18,7 @@ public class PaymentController : Controller
     private readonly IWebHostEnvironment _environment;
 
     public PaymentController(
+        IStringLocalizer<Shared> localizer,
         AppDbContext db,
         CardValidator validator,
         IHttpClientFactory factory,
@@ -23,6 +26,7 @@ public class PaymentController : Controller
         ILogger<PaymentController> logger,
         IWebHostEnvironment environment)
     {
+        L = localizer;
         _db = db;
         _validator = validator;
         _http = factory.CreateClient("mock");
@@ -58,7 +62,7 @@ public class PaymentController : Controller
     {
         var bill = await FindUnpaidBillAsync(subscriberNo, billType);
         if (bill == null)
-            return BadRequest("Fatura doğrulanamadı. Lütfen tekrar sorgulayın.");
+            return BadRequest(L["InvalidBill"].Value);
 
         ViewBag.SubscriberNo = subscriberNo;
         ViewBag.BillType = billType;
@@ -90,7 +94,7 @@ public class PaymentController : Controller
         var error = _validator.Validate(digits, expiry, cvv, out var outcome);
 
         if (error == null && (!ModelState.IsValid || form?[nameof(amount)].Count != 1))
-            error = "Ödeme bilgileri geçersiz.";
+            error = L["InvalidPayment"].Value;
 
         if (_environment.IsDevelopment())
         {
@@ -119,7 +123,7 @@ public class PaymentController : Controller
 
         if (alreadyPaid)
         {
-            ViewBag.Error = "Bu fatura zaten ödenmiş. Makbuzunuzu Ödeme Geçmişi sayfasından görüntüleyebilirsiniz.";
+            ViewBag.Error = L["AlreadyPaid"].Value;
             ViewBag.SubscriberNo = subscriberNo;
             ViewBag.BillType = billType;
             ViewBag.Amount = amount;
@@ -129,7 +133,7 @@ public class PaymentController : Controller
         var bill = await FindUnpaidBillAsync(subscriberNo, billType);
         if (bill == null || bill.Amount != amount)
         {
-            ViewBag.Error = "Fatura veya tutar doğrulanamadı. Lütfen tekrar sorgulayın.";
+            ViewBag.Error = L["Mismatch"].Value;
             ViewBag.SubscriberNo = subscriberNo;
             ViewBag.BillType = billType;
             ViewBag.Amount = bill?.Amount ?? 0m;
@@ -166,7 +170,7 @@ public class PaymentController : Controller
         {
             await tx.RollbackAsync();
 
-            ViewBag.Error = "Ödeme sırasında hata oluştu.";
+            ViewBag.Error = L["Failed"].Value;
             ViewBag.SubscriberNo = subscriberNo;
             ViewBag.BillType = billType;
             ViewBag.Amount = amount;
@@ -178,21 +182,21 @@ public class PaymentController : Controller
     public async Task<IActionResult> Receipt(int id)
     {
         var payment = await _db.Payments.FindAsync(id);
-        return payment == null ? NotFound() : ReceiptFile(payment, download: false);
+        return payment == null ? NotFound(L["ReceiptMissing"].Value) : ReceiptFile(payment, download: false);
     }
 
     [HttpGet]
     public async Task<IActionResult> Success(string receiptNo)
     {
         var payment = await FindByReceiptNoAsync(receiptNo);
-        return payment == null ? NotFound() : View(payment);
+        return payment == null ? NotFound(L["ReceiptMissing"].Value) : View(payment);
     }
 
     [HttpGet]
     public async Task<IActionResult> DownloadReceipt(string receiptNo)
     {
         var payment = await FindByReceiptNoAsync(receiptNo);
-        return payment == null ? NotFound() : ReceiptFile(payment, download: true);
+        return payment == null ? NotFound(L["ReceiptMissing"].Value) : ReceiptFile(payment, download: true);
     }
 
     private async Task<Payment?> FindByReceiptNoAsync(string? receiptNo)
@@ -232,12 +236,12 @@ public class PaymentController : Controller
             Response.StatusCode = StatusCodes.Status500InternalServerError;
 
             return Content(
-                "Makbuz oluşturulamadı. Ödemeniz kayıtlıdır. Lütfen daha sonra Ödeme Geçmişi sayfasından tekrar deneyin.",
+                L["PdfFailed"].Value,
                 "text/plain; charset=utf-8");
         }
 
         if (download)
-            return File(pdf, "application/pdf", $"Makbuz-{payment.ReceiptNo}.pdf");
+            return File(pdf, "application/pdf", $"{L["Receipt"]}-{payment.ReceiptNo}.pdf");
 
         Response.Headers.ContentDisposition = "inline";
         return File(pdf, "application/pdf");

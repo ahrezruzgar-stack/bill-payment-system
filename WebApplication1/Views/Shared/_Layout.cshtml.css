@@ -34,6 +34,18 @@
     color: inherit;
 }
 .navbar-nav { gap: 4px; }
+.payora-header ::deep .language-picker .btn {
+    border-color: #b8d9d6;
+    color: #09675f;
+    font-weight: 550;
+}
+.payora-header ::deep .language-picker .btn:hover,
+.payora-header ::deep .language-picker .btn:disabled {
+    background: #09675f;
+    border-color: #09675f;
+    color: white;
+    opacity: 1;
+}
 .navbar-nav ::deep a, .navbar-toggler {
     background: transparent;
     color: var(--payora-navy);

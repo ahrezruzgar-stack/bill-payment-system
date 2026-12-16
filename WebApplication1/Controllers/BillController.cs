@@ -27,9 +27,9 @@ public class BillController : Controller
                     bills = await response.Content.ReadFromJsonAsync<List<Bill>>() ?? new();
                 }
             }
-            catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException)
+            catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or System.Text.Json.JsonException)
             {
-                ViewBag.Message = "Fatura servisine ulaşılamıyor.";
+                ViewBag.ServiceUnavailable = true;
             }
         }
         ViewBag.SubscriberNo = subscriberNo;

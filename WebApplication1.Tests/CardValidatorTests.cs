@@ -2,9 +2,9 @@ using WebApplication1.Services;
 
 namespace WebApplication1.Tests;
 
-public class CardValidatorTests
+public class CardValidatorTests(LocalizedServices services) : IClassFixture<LocalizedServices>
 {
-    private readonly CardValidator validator = new();
+    private readonly CardValidator validator = services.Turkish<CardValidator>();
     private const string Visa = "4111111111111111";
     private const string Mastercard = "5555555555554444";
     private const string Amex = "378282246310005";

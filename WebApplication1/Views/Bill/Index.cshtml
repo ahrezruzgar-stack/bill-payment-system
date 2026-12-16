@@ -1,19 +1,18 @@
 @using System.Globalization
 @model List<WebApplication1.Models.Bill>
 @{
-    ViewData["Title"] = "Fatura Sorgula";
-    var tr = CultureInfo.GetCultureInfo("tr-TR");
+    ViewData["Title"] = L["Inquiry"];
     var searched = Context.Request.Query.ContainsKey("subscriberNo");
     var subscriberNo = ViewBag.SubscriberNo as string;
 }
 <link rel="stylesheet" href="~/css/bill-inquiry.css" asp-append-version="true" />
 
 <section class="bill-inquiry mx-auto py-3 py-md-4" aria-labelledby="inquiry-title">
-    <h1 id="inquiry-title" class="h2 fw-bold">Fatura Sorgula</h1>
-    <p class="mb-4">Abone numaranızı girerek ödenmemiş faturalarınızı görüntüleyebilirsiniz.</p>
+    <h1 id="inquiry-title" class="h2 fw-bold">@L["Inquiry"]</h1>
+    <p class="mb-4">@L["InquiryHint"]</p>
 
     <form method="get" asp-action="Index" class="inquiry-panel p-3 p-md-4 mb-4">
-        <label for="subscriberNo" class="form-label fw-semibold">Abone Numarası</label>
+        <label for="subscriberNo" class="form-label fw-semibold">@L["Subscriber"]</label>
         <div class="row g-2">
             <div class="col-12 col-sm">
                 <div class="position-relative">
@@ -21,47 +20,47 @@
                         <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
                     </svg>
                     <input class="form-control" type="text" id="subscriberNo" name="subscriberNo"
-                           placeholder="Abone numaranızı giriniz" value="@subscriberNo" />
+                           placeholder="@L["EnterNumber"]" value="@subscriberNo" />
                 </div>
             </div>
             <div class="col-6 col-sm-auto">
-                <button type="submit" class="btn btn-primary w-100">Sorgula</button>
+                <button type="submit" class="btn btn-primary w-100">@L["Search"]</button>
             </div>
             <div class="col-6 col-sm-auto">
-                <a asp-action="Index" class="btn btn-outline-secondary w-100">Temizle</a>
+                <a asp-action="Index" class="btn btn-outline-secondary w-100">@L["Clear"]</a>
             </div>
         </div>
     </form>
 
     @if (searched && string.IsNullOrWhiteSpace(subscriberNo))
     {
-        <div class="alert alert-warning" role="alert">Lütfen abone numaranızı giriniz.</div>
+        <div class="alert alert-warning" role="alert">@L["MissingNumber"]</div>
     }
-    else if (ViewBag.Message == "Fatura servisine ulaşılamıyor.")
+    else if (ViewBag.ServiceUnavailable == true)
     {
-        <div class="alert alert-danger" role="alert">Fatura servisine şu anda ulaşılamıyor. Lütfen daha sonra tekrar deneyiniz.</div>
+        <div class="alert alert-danger" role="alert">@L["Unavailable"]</div>
     }
     else if (searched && Model.Count == 0)
     {
-        <div class="alert alert-info" role="status">Bu abone numarasına ait ödenmemiş fatura bulunamadı.</div>
+        <div class="alert alert-info" role="status">@L["NoBills"]</div>
     }
     else if (Model.Count > 0)
     {
         <div class="inquiry-panel overflow-hidden">
-            <table class="table align-middle mb-0" aria-label="Ödenmemiş faturalar">
+            <table class="table align-middle mb-0" aria-label="@L["Unpaid"]">
                 <thead>
                     <tr>
-                        <th scope="col">Abone No</th>
-                        <th scope="col">Fatura Türü</th>
-                        <th scope="col" class="text-end">Tutar</th>
-                        <th scope="col" class="text-end">İşlem</th>
+                        <th scope="col">@L["Number"]</th>
+                        <th scope="col">@L["Type"]</th>
+                        <th scope="col" class="text-end">@L["Amount"]</th>
+                        <th scope="col" class="text-end">@L["Action"]</th>
                     </tr>
                 </thead>
                 <tbody>
                 @foreach (var b in Model)
                 {
                     <tr>
-                        <td><span class="d-sm-none">Abone No: </span>@b.SubscriberNo</td>
+                        <td><span class="d-sm-none">@L["Number"]: </span>@b.SubscriberNo</td>
                         <td class="fw-semibold">
                             @switch (b.Type)
                             {
@@ -75,14 +74,14 @@
                                     <svg class="gas" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2c1 5-3 7-3 10-2-1-2-3-2-4-6 8 0 14 5 14 9 0 10-12 0-20ZM12 21q-5-2 0-8 5 6 0 8Z" /></svg>
                                     break;
                             }
-                            @b.Type
+                            @L[b.Type]
                         </td>
-                        <td class="text-end fw-bold">@b.Amount.ToString("N2", tr) TL</td>
+                        <td class="text-end fw-bold">@L["Money", b.Amount]</td>
                         <td class="text-end">
                             <a class="btn btn-primary" asp-controller="Payment" asp-action="Pay"
                                asp-route-subscriberNo="@b.SubscriberNo" asp-route-billType="@b.Type"
                                asp-route-amount="@b.Amount.ToString(System.Globalization.CultureInfo.InvariantCulture)"
-                               aria-label="Öde: @b.Type, @b.SubscriberNo">Öde</a>
+                               aria-label="@L["Pay"]: @L[b.Type], @b.SubscriberNo">@L["Pay"]</a>
                         </td>
                     </tr>
                 }

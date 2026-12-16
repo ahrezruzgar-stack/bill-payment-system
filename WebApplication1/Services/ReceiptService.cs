@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Localization;
 using System.Globalization;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
@@ -6,14 +7,13 @@ using WebApplication1.Models;
 
 namespace WebApplication1.Services;
 
-public class ReceiptService : IReceiptService
+public class ReceiptService(IStringLocalizer<Shared> L) : IReceiptService
 {
     private const string Navy = "#16324F";
     private const string Green = "#15803D";
     private const string Muted = "#4C6276";
     private const string Panel = "#F3F5F7";
     private const string Divider = "#DAE1E7";
-    private static readonly CultureInfo Turkish = CultureInfo.GetCultureInfo("tr-TR");
 
     public byte[] Create(Payment p)
     {
@@ -34,33 +34,33 @@ public class ReceiptService : IReceiptService
                 {
                     header.Item().Row(row =>
                     {
-                        row.RelativeItem().AlignMiddle().Text("FATURA ÖDEME SİSTEMİ")
+                        row.RelativeItem().AlignMiddle().Text(L["PdfSystem"].Value)
                             .FontSize(14).Bold().FontColor(Muted);
                         row.AutoItem().Background(Green).PaddingHorizontal(14).PaddingVertical(7)
-                            .Text("ÖDEME BAŞARILI").FontColor(Colors.White).FontSize(12).Bold();
+                            .Text(L["PdfPaid"].Value).FontColor(Colors.White).FontSize(12).Bold();
                     });
-                    header.Item().PaddingTop(9).Text("ÖDEME MAKBUZU").FontSize(34).Bold();
+                    header.Item().PaddingTop(9).Text(L["PdfTitle"].Value).FontSize(34).Bold();
                 });
 
                 page.Content().PaddingTop(28).Column(col =>
                 {
                     col.Spacing(23);
-                    Section(col.Item(), "MAKBUZ BİLGİLERİ",
-                        ("Makbuz Numarası", p.ReceiptNo),
-                        ("Ödeme Tarihi", p.PaidAt.ToString("dd.MM.yyyy", Turkish)),
-                        ("Ödeme Saati", p.PaidAt.ToString("HH:mm:ss", Turkish)));
-                    Section(col.Item(), "FATURA BİLGİLERİ",
-                        ("Abone Numarası", p.SubscriberNo),
-                        ("Fatura Türü", p.BillType));
-                    Section(col.Item(), "ÖDEME BİLGİLERİ",
-                        ("Ödeme Yöntemi", "Kart ile Ödeme"),
-                        ("Kart Numarası", $"**** **** **** {lastFour}"));
+                    Section(col.Item(), L["PdfReceipt"].Value,
+                        (L["ReceiptNumber"].Value, p.ReceiptNo),
+                        (L["Date"].Value, p.PaidAt.ToString(L["DateFormat"].Value, CultureInfo.CurrentCulture)),
+                        (L["Time"].Value, p.PaidAt.ToString(L["TimeFormat"].Value, CultureInfo.CurrentCulture)));
+                    Section(col.Item(), L["PdfBill"].Value,
+                        (L["Subscriber"].Value, p.SubscriberNo),
+                        (L["Type"].Value, L[p.BillType].Value));
+                    Section(col.Item(), L["PdfPayment"].Value,
+                        (L["Method"].Value, L["ByCard"].Value),
+                        (L["CardNumber"].Value, $"**** **** **** {lastFour}"));
 
                     col.Item().Background(Navy).Padding(21).Row(row =>
                     {
-                        row.RelativeItem().AlignMiddle().Text("TOPLAM ÖDENEN")
+                        row.RelativeItem().AlignMiddle().Text(L["Total"].Value)
                             .FontColor(Colors.White).FontSize(14).Bold();
-                        row.AutoItem().Text(p.Amount.ToString("N2", Turkish) + " TL")
+                        row.AutoItem().Text(L["Money", p.Amount].Value)
                             .FontColor(Colors.White).FontSize(31).Bold();
                     });
                 });
@@ -68,9 +68,9 @@ public class ReceiptService : IReceiptService
                 page.Footer().BorderTop(1).BorderColor(Divider).PaddingTop(14).Column(footer =>
                 {
                     footer.Spacing(4);
-                    footer.Item().AlignCenter().Text("Bu belge elektronik ortamda oluşturulmuştur.")
+                    footer.Item().AlignCenter().Text(L["Electronic"].Value)
                         .FontSize(12).FontColor(Muted);
-                    footer.Item().AlignCenter().Text("Bu makbuz bir simülasyon ortamında oluşturulmuştur.")
+                    footer.Item().AlignCenter().Text(L["Simulated"].Value)
                         .FontSize(12).FontColor(Muted);
                 });
             });

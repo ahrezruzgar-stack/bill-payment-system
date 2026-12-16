@@ -36,6 +36,8 @@ public abstract class PaymentTestApp : IAsyncLifetime
         var builder = WebApplication.CreateSlimBuilder();
         builder.WebHost.UseTestServer();
         builder.Logging.ClearProviders();
+        builder.Services.AddLocalization();
+        builder.Services.Configure<RequestLocalizationOptions>(Shared.Configure);
         builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
         builder.Services.AddControllersWithViews().AddApplicationPart(typeof(PaymentController).Assembly);
         builder.Services.AddScoped(_ =>
@@ -50,6 +52,7 @@ public abstract class PaymentTestApp : IAsyncLifetime
             .ConfigurePrimaryHttpMessageHandler(() => Provider);
 
         app = builder.Build();
+        app.UseRequestLocalization();
         app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
         await app.StartAsync();
         Client = app.GetTestClient();

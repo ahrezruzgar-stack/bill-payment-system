@@ -4,9 +4,9 @@ using WebApplication1.Services;
 
 namespace WebApplication1.Tests;
 
-public class ReceiptServiceTests
+public class ReceiptServiceTests(LocalizedServices services) : IClassFixture<LocalizedServices>
 {
-    private readonly ReceiptService service = new();
+    private readonly ReceiptService service = services.Turkish<ReceiptService>();
 
     private static Payment SamplePayment() => new()
     {

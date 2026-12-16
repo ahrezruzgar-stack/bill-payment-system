@@ -1,48 +1,47 @@
 @using System.Globalization
 @model List<WebApplication1.Models.Payment>
 @{
-    ViewData["Title"] = "Ödeme Geçmişi";
-    var tr = CultureInfo.GetCultureInfo("tr-TR");
+    ViewData["Title"] = L["History"];
     var billType = ViewData["BillType"] as string;
 }
 <link rel="stylesheet" href="~/css/payment-history.css" asp-append-version="true" />
 
-<section class="history" lang="tr" aria-labelledby="history-title">
+<section class="history" aria-labelledby="history-title">
     <header>
         <div class="d-flex align-items-center flex-wrap gap-3">
-            <h1 id="history-title">Ödeme Geçmişi</h1>
-            <span class="history-count">@Model.Count ödeme</span>
+            <h1 id="history-title">@L["History"]</h1>
+            <span class="history-count">@L[Model.Count == 1 ? "OnePayment" : "Payments", Model.Count]</span>
         </div>
-        <p>Geçmiş ödemelerinizi görüntüleyebilir ve makbuzlarınızı indirebilirsiniz.</p>
+        <p>@L["HistoryHint"]</p>
     </header>
-    <form class="history-filters" asp-action="History" method="get" role="search" aria-label="Ödemeleri filtrele">
+    <form class="history-filters" asp-action="History" method="get" role="search" aria-label="@L["FilterPayments"]">
         <div>
-            <label for="subscriberNo">Abone Numarası</label>
+            <label for="subscriberNo">@L["Subscriber"]</label>
             <div class="subscriber-search">
                 <svg aria-hidden="true" viewBox="0 0 24 24">
                     <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
                 </svg>
                 <input class="form-control" type="text" id="subscriberNo" name="subscriberNo"
-                       value="@ViewData["SubscriberNo"]" placeholder="Abone numarası giriniz" />
+                       value="@ViewData["SubscriberNo"]" placeholder="@L["SearchNumber"]" />
             </div>
         </div>
         <div>
-            <label for="billType">Fatura Türü</label>
+            <label for="billType">@L["Type"]</label>
             <select class="form-select" id="billType" name="billType">
-                <option value="">Tüm Faturalar</option>
+                <option value="">@L["AllBills"]</option>
                 @foreach (var type in new[] { "Elektrik", "Su", "Doğalgaz" })
                 {
-                    <option value="@type" selected="@(type == billType)">@type</option>
+                    <option value="@type" selected="@(type == billType)">@L[type]</option>
                 }
             </select>
         </div>
         <button type="submit">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8Z" /></svg>
-            Filtrele
+            @L["Filter"]
         </button>
         <a asp-action="History">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" /></svg>
-            Temizle
+            @L["Clear"]
         </a>
     </form>
     @if (ViewData["NoMatches"] is true)
@@ -51,8 +50,8 @@
             <svg aria-hidden="true" viewBox="0 0 24 24">
                 <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6M7 10h6" />
             </svg>
-            <h2>Aramanıza uygun ödeme bulunamadı.</h2>
-            <a class="mt-3" asp-action="History">Filtreleri Temizle</a>
+            <h2>@L["NoMatches"]</h2>
+            <a class="mt-3" asp-action="History">@L["ClearFilters"]</a>
         </div>
     }
     else if (Model.Count == 0)
@@ -61,9 +60,9 @@
             <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M5 21V3h14v18l-3.5-2-3.5 2-3.5-2zM9 8h6m-6 4h4" />
             </svg>
-            <h2>Henüz ödemeniz yok</h2>
-            <p>İlk ödemenizi tamamladığınızda makbuzunuz burada görünecek.</p>
-            <a asp-controller="Bill" asp-action="Index">Fatura Sorgula</a>
+            <h2>@L["Empty"]</h2>
+            <p>@L["First"]</p>
+            <a asp-controller="Bill" asp-action="Index">@L["Inquiry"]</a>
         </div>
     }
     else
@@ -72,14 +71,14 @@
             <table aria-labelledby="history-title">
                 <thead>
                     <tr>
-                        <th scope="col">Ödeme Tarihi</th>
-                        <th scope="col">Abone No</th>
-                        <th scope="col">Fatura Türü</th>
-                        <th scope="col" class="amount">Tutar</th>
-                        <th scope="col">Kart Bilgisi</th>
-                        <th scope="col">Makbuz No</th>
-                        <th scope="col">Durum</th>
-                        <th scope="col" class="text-end">İşlemler</th>
+                        <th scope="col">@L["Date"]</th>
+                        <th scope="col">@L["Number"]</th>
+                        <th scope="col">@L["Type"]</th>
+                        <th scope="col" class="amount">@L["Amount"]</th>
+                        <th scope="col">@L["Card"]</th>
+                        <th scope="col">@L["ReceiptNo"]</th>
+                        <th scope="col">@L["Status"]</th>
+                        <th scope="col" class="text-end">@L["Actions"]</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -88,12 +87,12 @@
                     var last4 = p.CardLast4 is { Length: 4 } && p.CardLast4.All(char.IsAsciiDigit)
                         ? p.CardLast4 : "****";
                     <tr>
-                        <td class="date" data-label="Ödeme Tarihi">
-                            <span>@p.PaidAt.ToString("dd.MM.yyyy", tr)<small>@p.PaidAt.ToString("HH:mm", tr)</small></span>
+                        <td class="date" data-label="@L["Date"]">
+                            <span>@p.PaidAt.ToString(L["DateFormat"].Value)<small>@p.PaidAt.ToString(L["ShortTime"].Value)</small></span>
                         </td>
-                        <td data-label="Abone No">@p.SubscriberNo</td>
+                        <td data-label="@L["Number"]">@p.SubscriberNo</td>
                         <td class="bill">
-                            <span class="visually-hidden">Fatura Türü: </span>
+                            <span class="visually-hidden">@L["Type"]: </span>
                             @switch (p.BillType)
                             {
                                 case "Elektrik":
@@ -106,27 +105,27 @@
                                     <svg class="gas" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2c1 5-3 7-3 10-2-1-2-3-2-4-6 8 0 14 5 14 9 0 10-12 0-20ZM12 21q-5-2 0-8 5 6 0 8Z" /></svg>
                                     break;
                             }
-                            @p.BillType
+                            @L[p.BillType]
                         </td>
-                        <td class="amount"><span class="visually-hidden">Tutar: </span>@p.Amount.ToString("N2", tr) TL</td>
-                        <td data-label="Kart Bilgisi">•••• @last4</td>
-                        <td data-label="Makbuz No">@p.ReceiptNo</td>
-                        <td data-label="Durum">
+                        <td class="amount"><span class="visually-hidden">@L["Amount"]: </span>@L["Money", p.Amount]</td>
+                        <td data-label="@L["Card"]">•••• @last4</td>
+                        <td data-label="@L["ReceiptNo"]">@p.ReceiptNo</td>
+                        <td data-label="@L["Status"]">
                             <span class="success">
                                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
-                                Başarılı
+                                @L["Paid"]
                             </span>
                         </td>
                         <td class="actions">
                             <div>
                                 <a asp-action="Receipt" asp-route-id="@p.Id" target="_blank" rel="noopener"
-                                   aria-label="Görüntüle, @p.ReceiptNo (yeni sekmede açılır)">
+                                   aria-label="@L["View"], @p.ReceiptNo (@L["NewTab"])">
                                     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z" /><circle cx="12" cy="12" r="3" /></svg>
-                                    Görüntüle
+                                    @L["View"]
                                 </a>
-                                <a asp-action="DownloadReceipt" asp-route-receiptNo="@p.ReceiptNo" aria-label="PDF İndir, @p.ReceiptNo">
+                                <a asp-action="DownloadReceipt" asp-route-receiptNo="@p.ReceiptNo" aria-label="@L["Download"], @p.ReceiptNo">
                                     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg>
-                                    PDF İndir
+                                    @L["Download"]
                                 </a>
                             </div>
                         </td>

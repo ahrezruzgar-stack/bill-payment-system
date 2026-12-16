@@ -1,10 +1,11 @@
+using Microsoft.Extensions.Localization;
 using System.Text.RegularExpressions;
 
 namespace WebApplication1.Services;
 
 public enum ExpiryOutcome { Valid, Expired, Missing, Malformed }
 
-public class CardValidator
+public class CardValidator(IStringLocalizer<Shared> L)
 {
     public static ExpiryOutcome CheckExpiry(string? expiry, DateTime today)
     {
@@ -21,11 +22,11 @@ public class CardValidator
         return ExpiryOutcome.Valid;
     }
 
-    private static string? ExpiryError(ExpiryOutcome outcome) => outcome switch
+    private string? ExpiryError(ExpiryOutcome outcome) => outcome switch
     {
         ExpiryOutcome.Valid => null,
-        ExpiryOutcome.Expired => "Kartınızın son kullanma tarihi geçmiştir.",
-        _ => "Geçerli bir son kullanma tarihi giriniz."
+        ExpiryOutcome.Expired => L["Expired"].Value,
+        _ => L["InvalidExpiry"].Value
     };
 
     public string? ValidateExpiry(string? expiry) => ExpiryError(CheckExpiry(expiry, DateTime.Today));
@@ -37,7 +38,7 @@ public class CardValidator
     {
         outcome = CheckExpiry(expiry, DateTime.Today);
         if (!IsValid(digits))
-            return "Kart numarası geçersiz.";
+            return L["InvalidCard"].Value;
 
         var error = ExpiryError(outcome);
         if (error != null)
@@ -47,7 +48,7 @@ public class CardValidator
                    digits.StartsWith("37", StringComparison.Ordinal);
         int length = amex ? 4 : 3;
         if (cvv == null || cvv.Length != length || !cvv.All(char.IsAsciiDigit))
-            return $"CVV {length} rakamdan oluşmalıdır.";
+            return L["InvalidCvv", length];
 
         return null;
     }
