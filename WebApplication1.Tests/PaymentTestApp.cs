@@ -1,0 +1,85 @@
+using System.Net;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using WebApplication1.Controllers;
+using WebApplication1.Data;
+using WebApplication1.Services;
+
+namespace WebApplication1.Tests;
+
+// xUnit creates a new instance for every test case. The database lives only
+// while this instance holds its private SQLite connection open.
+public abstract class PaymentTestApp : IAsyncLifetime
+{
+    private readonly SqliteConnection connection = new("Data Source=:memory:");
+    private WebApplication app = null!;
+    protected HttpClient Client { get; private set; } = null!;
+    protected FakeProvider Provider { get; } = new();
+
+    protected AppDbContext OpenDatabase() => new(new DbContextOptionsBuilder<AppDbContext>()
+        .UseSqlite(connection).Options);
+
+    public async Task InitializeAsync()
+    {
+        await connection.OpenAsync();
+        await using var db = OpenDatabase();
+        await db.Database.EnsureCreatedAsync();
+
+        // Host the real MVC controller and Razor views without running Program.cs.
+        var builder = WebApplication.CreateSlimBuilder();
+        builder.WebHost.UseTestServer();
+        builder.Logging.ClearProviders();
+        builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
+        builder.Services.AddControllersWithViews().AddApplicationPart(typeof(PaymentController).Assembly);
+        builder.Services.AddScoped(_ =>
+        {
+            var db = OpenDatabase();
+            Provider.Database = db;
+            return db;
+        });
+        builder.Services.AddScoped<CardValidator>();
+        builder.Services.AddScoped<ReceiptService>();
+        builder.Services.AddHttpClient("mock", client => client.BaseAddress = new Uri("http://provider.test"))
+            .ConfigurePrimaryHttpMessageHandler(() => Provider);
+
+        app = builder.Build();
+        app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
+        await app.StartAsync();
+        Client = app.GetTestClient();
+    }
+
+    public async Task DisposeAsync()
+    {
+        Client.Dispose();
+        await app.DisposeAsync();
+        await connection.DisposeAsync();
+    }
+
+    protected sealed class FakeProvider : HttpMessageHandler
+    {
+        public AppDbContext Database { private get; set; } = null!;
+        public HttpStatusCode Status { get; set; } = HttpStatusCode.OK;
+        public bool Disconnect { get; set; }
+        public List<string> Requests { get; } = [];
+        public bool SawPendingPayment { get; private set; }
+
+        protected override async Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Requests.Add($"{request.Method} {request.RequestUri!.AbsolutePath}");
+            // Read SQLite inside the application's transaction, before responding.
+            SawPendingPayment = Database.Database.CurrentTransaction != null &&
+                await Database.Payments.AsNoTracking().AnyAsync(cancellationToken);
+
+            if (Disconnect)
+                throw new HttpRequestException("Simulated connection failure");
+
+            return new HttpResponseMessage(Status);
+        }
+    }
+}
