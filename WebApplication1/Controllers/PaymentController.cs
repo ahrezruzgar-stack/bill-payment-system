@@ -15,9 +15,13 @@ public class PaymentController : Controller
     private readonly ILogger<PaymentController> _logger;
     private readonly IWebHostEnvironment _environment;
 
-    public PaymentController(AppDbContext db, CardValidator validator,
-                             IHttpClientFactory factory, ReceiptService receipts,
-                             ILogger<PaymentController> logger, IWebHostEnvironment environment)
+    public PaymentController(
+        AppDbContext db,
+        CardValidator validator,
+        IHttpClientFactory factory,
+        ReceiptService receipts,
+        ILogger<PaymentController> logger,
+        IWebHostEnvironment environment)
     {
         _db = db;
         _validator = validator;
@@ -37,27 +41,42 @@ public class PaymentController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> Pay(string subscriberNo, string billType, decimal amount,
-                                         [FromForm] string? cardNumber, [FromForm] string? expiry, [FromForm] string? cvv)
+    public async Task<IActionResult> Pay(
+        string subscriberNo,
+        string billType,
+        decimal amount,
+        [FromForm] string? cardNumber,
+        [FromForm] string? expiry,
+        [FromForm] string? cvv)
     {
         // Scalar model binding can silently select the first of several submitted values.
         var form = Request.HasFormContentType ? await Request.ReadFormAsync() : null;
         var expiryCount = form?[nameof(expiry)].Count ?? 0;
-        if (form?[nameof(cardNumber)].Count != 1) cardNumber = null;
-        if (expiryCount != 1) expiry = null;
-        if (form?[nameof(cvv)].Count != 1) cvv = null;
+
+        if (form?[nameof(cardNumber)].Count != 1)
+            cardNumber = null;
+        if (expiryCount != 1)
+            expiry = null;
+        if (form?[nameof(cvv)].Count != 1)
+            cvv = null;
 
         var digits = (cardNumber ?? "").Replace(" ", "").Replace("-", "");
         var error = _validator.Validate(digits, expiry, cvv, out var outcome);
+
         if (error == null && !ModelState.IsValid)
             error = "Ödeme bilgileri geçersiz.";
 
         if (_environment.IsDevelopment())
         {
-            if (expiryCount > 1) outcome = ExpiryOutcome.Malformed;
+            if (expiryCount > 1)
+                outcome = ExpiryOutcome.Malformed;
+
             _logger.LogInformation(
                 "Payment validation: trace={TraceId} expiry={ExpiryOutcome} allowed={Allowed} timestamp={Timestamp:O}",
-                HttpContext.TraceIdentifier, outcome.ToString().ToLowerInvariant(), error == null, DateTimeOffset.UtcNow);
+                HttpContext.TraceIdentifier,
+                outcome.ToString().ToLowerInvariant(),
+                error == null,
+                DateTimeOffset.UtcNow);
         }
 
         if (error != null)
@@ -68,10 +87,21 @@ public class PaymentController : Controller
             ViewBag.Amount = amount;
             return View();
         }
-        var alreadyPaid = await _db.Payments
-    .AnyAsync(p => p.SubscriberNo == subscriberNo && p.BillType == billType);
+
+        var alreadyPaid = await _db.Payments.AnyAsync(
+            p => p.SubscriberNo == subscriberNo && p.BillType == billType);
+
+        if (alreadyPaid)
+        {
+            ViewBag.Error = "Bu fatura zaten ödenmiş. Makbuzunuzu Ödeme Geçmişi sayfasından görüntüleyebilirsiniz.";
+            ViewBag.SubscriberNo = subscriberNo;
+            ViewBag.BillType = billType;
+            ViewBag.Amount = amount;
+            return View();
+        }
 
         using var tx = await _db.Database.BeginTransactionAsync();
+
         try
         {
             var payment = new Payment
@@ -86,17 +116,20 @@ public class PaymentController : Controller
 
             _db.Payments.Add(payment);
             await _db.SaveChangesAsync();
-          
 
-           var response = await _http.PostAsync($"/api/bills/{subscriberNo}/mark-paid", null);
-if (!response.IsSuccessStatusCode)
-    throw new Exception("Fatura servisi onaylamadı");
-                await tx.CommitAsync();
+            var response = await _http.PostAsync(
+                $"/api/bills/{subscriberNo}/mark-paid", null);
+
+            if (!response.IsSuccessStatusCode)
+                throw new Exception("Fatura servisi onaylamadı");
+
+            await tx.CommitAsync();
             return RedirectToAction("Receipt", new { id = payment.Id });
         }
         catch
         {
             await tx.RollbackAsync();
+
             ViewBag.Error = "Ödeme sırasında hata oluştu.";
             ViewBag.SubscriberNo = subscriberNo;
             ViewBag.BillType = billType;
@@ -128,9 +161,12 @@ if (!response.IsSuccessStatusCode)
 
     private async Task<Payment?> FindByReceiptNoAsync(string? receiptNo)
     {
-        if (string.IsNullOrWhiteSpace(receiptNo) || receiptNo.Length > 80 ||
+        if (string.IsNullOrWhiteSpace(receiptNo) ||
+            receiptNo.Length > 80 ||
             receiptNo.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '-' && c != '_'))
+        {
             return null;
+        }
 
         // ReceiptNo has no unique constraint. Never choose between ambiguous matches.
         var matches = await _db.Payments.AsNoTracking()
@@ -144,6 +180,7 @@ if (!response.IsSuccessStatusCode)
     private IActionResult ReceiptFile(Payment payment, bool download)
     {
         byte[] pdf;
+
         try
         {
             pdf = _receipts.Create(payment);
@@ -151,10 +188,15 @@ if (!response.IsSuccessStatusCode)
         catch (Exception ex)
         {
             // QuestPDF exception messages can include text from the document.
-            _logger.LogError("Receipt generation failed ({ErrorType}), trace {TraceId}",
-                ex.GetType().Name, HttpContext.TraceIdentifier);
+            _logger.LogError(
+                "Receipt generation failed ({ErrorType}), trace {TraceId}",
+                ex.GetType().Name,
+                HttpContext.TraceIdentifier);
+
             Response.StatusCode = StatusCodes.Status500InternalServerError;
-            return Content("Makbuz oluşturulamadı. Ödemeniz kayıtlıdır. Lütfen daha sonra Ödeme Geçmişi sayfasından tekrar deneyin.",
+
+            return Content(
+                "Makbuz oluşturulamadı. Ödemeniz kayıtlıdır. Lütfen daha sonra Ödeme Geçmişi sayfasından tekrar deneyin.",
                 "text/plain; charset=utf-8");
         }
 
@@ -166,24 +208,34 @@ if (!response.IsSuccessStatusCode)
     }
 
     [HttpGet]
-    public async Task<IActionResult> History(string? subscriberNo = null, string? billType = null)
+    public async Task<IActionResult> History(
+        string? subscriberNo = null,
+        string? billType = null)
     {
         subscriberNo = subscriberNo?.Trim();
         billType = billType?.Trim();
+
         var history = _db.Payments.AsNoTracking();
         IQueryable<Payment> query = history;
 
         if (!string.IsNullOrEmpty(subscriberNo))
             query = query.Where(p => p.SubscriberNo == subscriberNo);
+
         if (!string.IsNullOrEmpty(billType))
             query = query.Where(p => p.BillType == billType);
 
-        var payments = await query.OrderByDescending(p => p.PaidAt).ToListAsync();
+        var payments = await query
+            .OrderByDescending(p => p.PaidAt)
+            .ToListAsync();
+
         ViewData["SubscriberNo"] = subscriberNo;
         ViewData["BillType"] = billType;
-        ViewData["NoMatches"] = payments.Count == 0 &&
-            (!string.IsNullOrEmpty(subscriberNo) || !string.IsNullOrEmpty(billType)) &&
+        ViewData["NoMatches"] =
+            payments.Count == 0 &&
+            (!string.IsNullOrEmpty(subscriberNo) ||
+             !string.IsNullOrEmpty(billType)) &&
             await history.AnyAsync();
+
         return View(payments);
     }
 }
