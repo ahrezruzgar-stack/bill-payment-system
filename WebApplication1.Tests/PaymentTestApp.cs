@@ -66,6 +66,8 @@ public abstract class PaymentTestApp : IAsyncLifetime
     {
         public AppDbContext Database { private get; set; } = null!;
         public HttpStatusCode Status { get; set; } = HttpStatusCode.OK;
+        public HttpStatusCode PostStatus { get; set; } = HttpStatusCode.OK;
+        public bool DisconnectOnPost { get; set; }
         public bool Disconnect { get; set; }
         public bool SimulateTimeout { get; set; }
         public List<Bill> Bills { get; set; } = [];
@@ -81,13 +83,13 @@ public abstract class PaymentTestApp : IAsyncLifetime
                 Database.Database.CurrentTransaction != null &&
                 await Database.Payments.AsNoTracking().AnyAsync(cancellationToken);
 
-            if (Disconnect)
+            if (Disconnect || (request.Method == HttpMethod.Post && DisconnectOnPost))
                 throw new HttpRequestException("Simulated connection failure");
 
             if (SimulateTimeout)
                 throw new TaskCanceledException("Simulated provider timeout", new TimeoutException());
 
-            var response = new HttpResponseMessage(Status);
+            var response = new HttpResponseMessage(request.Method == HttpMethod.Post ? PostStatus : Status);
             if (request.Method == HttpMethod.Get && Status == HttpStatusCode.OK)
                 response.Content = JsonContent.Create(Bills);
             return response;

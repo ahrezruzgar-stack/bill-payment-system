@@ -31,12 +31,38 @@ public class PaymentController : Controller
         _environment = environment;
     }
 
-    [HttpGet]
-    public IActionResult Pay(string subscriberNo, string billType, decimal amount)
+    private async Task<Bill?> FindUnpaidBillAsync(string subscriberNo, string billType)
     {
+        if (string.IsNullOrEmpty(subscriberNo) || !subscriberNo.All(char.IsAsciiDigit))
+            return null;
+
+        try
+        {
+            using var response = await _http.GetAsync($"/api/bills/{subscriberNo}");
+            if (response.StatusCode != System.Net.HttpStatusCode.OK)
+                return null;
+
+            var bills = await response.Content.ReadFromJsonAsync<List<Bill>>();
+            // mark-paid identifies the bill by subscriber number alone.
+            return bills is [{ IsPaid: false, Amount: > 0 } bill] &&
+                bill.SubscriberNo == subscriberNo && bill.Type == billType ? bill : null;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or System.Text.Json.JsonException)
+        {
+            return null;
+        }
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Pay(string subscriberNo, string billType)
+    {
+        var bill = await FindUnpaidBillAsync(subscriberNo, billType);
+        if (bill == null)
+            return BadRequest("Fatura doğrulanamadı. Lütfen tekrar sorgulayın.");
+
         ViewBag.SubscriberNo = subscriberNo;
         ViewBag.BillType = billType;
-        ViewBag.Amount = amount;
+        ViewBag.Amount = bill.Amount;
         return View();
     }
 
@@ -63,7 +89,7 @@ public class PaymentController : Controller
         var digits = (cardNumber ?? "").Replace(" ", "").Replace("-", "");
         var error = _validator.Validate(digits, expiry, cvv, out var outcome);
 
-        if (error == null && !ModelState.IsValid)
+        if (error == null && (!ModelState.IsValid || form?[nameof(amount)].Count != 1))
             error = "Ödeme bilgileri geçersiz.";
 
         if (_environment.IsDevelopment())
@@ -100,6 +126,16 @@ public class PaymentController : Controller
             return View();
         }
 
+        var bill = await FindUnpaidBillAsync(subscriberNo, billType);
+        if (bill == null || bill.Amount != amount)
+        {
+            ViewBag.Error = "Fatura veya tutar doğrulanamadı. Lütfen tekrar sorgulayın.";
+            ViewBag.SubscriberNo = subscriberNo;
+            ViewBag.BillType = billType;
+            ViewBag.Amount = bill?.Amount ?? 0m;
+            return View();
+        }
+
         using var tx = await _db.Database.BeginTransactionAsync();
 
         try
@@ -108,7 +144,7 @@ public class PaymentController : Controller
             {
                 SubscriberNo = subscriberNo,
                 BillType = billType,
-                Amount = amount,
+                Amount = bill.Amount,
                 CardLast4 = digits.Substring(digits.Length - 4),
                 PaidAt = DateTime.Now,
                 ReceiptNo = "RCP-" + Guid.NewGuid().ToString("N")[..8]
@@ -117,7 +153,7 @@ public class PaymentController : Controller
             _db.Payments.Add(payment);
             await _db.SaveChangesAsync();
 
-            var response = await _http.PostAsync(
+            using var response = await _http.PostAsync(
                 $"/api/bills/{subscriberNo}/mark-paid", null);
 
             if (!response.IsSuccessStatusCode)

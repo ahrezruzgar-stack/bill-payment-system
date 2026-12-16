@@ -6,6 +6,50 @@ namespace WebApplication1.Tests;
 
 public class PaymentTransactionTests : PaymentTestApp
 {
+    public PaymentTransactionTests()
+    {
+        Provider.Bills.Add(new() { SubscriberNo = "001221", Type = "Elektrik", Amount = 350.75m });
+    }
+
+    [Fact]
+    public async Task PayPageIgnoresQueryAmountAndSubmissionRechecksCurrentBill()
+    {
+        var html = await Client.GetStringAsync("/Payment/Pay?subscriberNo=001221&billType=Elektrik&amount=1");
+        Assert.Contains("350,75 TL", html);
+
+        Provider.Bills[0].Amount = 400m;
+        using var response = await Client.PostAsync("/Payment/Pay", new FormUrlEncodedContent(ValidForm()));
+        Assert.Equal(new[] { "GET /api/bills/001221", "GET /api/bills/001221" }, Provider.Requests);
+        await AssertRejectedAsync(response, "Fatura veya tutar doğrulanamadı. Lütfen tekrar sorgulayın.");
+    }
+
+    [Theory]
+    [InlineData("amount")]
+    [InlineData("type")]
+    [InlineData("subscriber")]
+    [InlineData("paid")]
+    [InlineData("missing")]
+    [InlineData("timeout")]
+    [InlineData("ambiguous")]
+    public async Task UnverifiedBillStopsBeforeMarkPaid(string scenario)
+    {
+        var form = ValidForm();
+        switch (scenario)
+        {
+            case "amount": form["amount"] = "1"; break;
+            case "type": form["billType"] = "Su"; break;
+            case "subscriber": Provider.Bills[0].SubscriberNo = "1221"; break;
+            case "paid": Provider.Bills[0].IsPaid = true; break;
+            case "missing": Provider.Status = HttpStatusCode.NotFound; break;
+            case "timeout": Provider.SimulateTimeout = true; break;
+            case "ambiguous": Provider.Bills.Add(Provider.Bills[0]); break;
+        }
+
+        using var response = await Client.PostAsync("/Payment/Pay", new FormUrlEncodedContent(form));
+        Assert.Equal("GET /api/bills/001221", Assert.Single(Provider.Requests));
+        await AssertRejectedAsync(response, "Fatura veya tutar doğrulanamadı. Lütfen tekrar sorgulayın.");
+    }
+
     private const string CardError = "Kart numarası geçersiz.";
     private const string ExpiryError = "Geçerli bir son kullanma tarihi giriniz.";
     private const string CvvError = "CVV 3 rakamdan oluşmalıdır.";
@@ -32,7 +76,7 @@ public class PaymentTransactionTests : PaymentTestApp
         using var response = await Client.PostAsync("/Payment/Pay", new FormUrlEncodedContent(form));
 
         Assert.Equal(HttpStatusCode.Found, response.StatusCode);
-        Assert.Equal("POST /api/bills/001221/mark-paid", Assert.Single(Provider.Requests));
+        Assert.Equal(new[] { "GET /api/bills/001221", "POST /api/bills/001221/mark-paid" }, Provider.Requests);
         Assert.True(Provider.SawPendingPayment);
         await using var db = OpenDatabase();
         var payment = Assert.Single(await db.Payments.ToListAsync());
@@ -49,12 +93,12 @@ public class PaymentTransactionTests : PaymentTestApp
     [InlineData(true)]
     public async Task ProviderErrorOrConnectionExceptionRollsBackTheInsertedPayment(bool disconnect)
     {
-        Provider.Disconnect = disconnect;
-        Provider.Status = HttpStatusCode.ServiceUnavailable;
+        Provider.DisconnectOnPost = disconnect;
+        Provider.PostStatus = HttpStatusCode.ServiceUnavailable;
 
         using var response = await Client.PostAsync("/Payment/Pay", new FormUrlEncodedContent(ValidForm()));
 
-        Assert.Equal("POST /api/bills/001221/mark-paid", Assert.Single(Provider.Requests));
+        Assert.Equal(new[] { "GET /api/bills/001221", "POST /api/bills/001221/mark-paid" }, Provider.Requests);
         Assert.True(Provider.SawPendingPayment);
         await AssertRejectedAsync(response, "Ödeme sırasında hata oluştu.");
     }
