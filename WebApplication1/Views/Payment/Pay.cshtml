@@ -1,27 +1,69 @@
-<h2>Ödeme</h2>
-<p id="paymentError" role="alert" class="text-danger">@ViewBag.Error</p>
-<p>@ViewBag.BillType faturası: <strong>@ViewBag.amount ₺</strong></p>
+@using System.Globalization
+@{
+    ViewData["Title"] = "Fatura Ödeme";
+    decimal amount = ViewBag.Amount;
+    var tr = CultureInfo.GetCultureInfo("tr-TR");
+}
+<link rel="stylesheet" href="~/css/payment-form.css" asp-append-version="true" />
 
-<form id="paymentForm" method="post" asp-action="Pay" autocomplete="off">
+<form id="paymentForm" class="payment-card mx-auto" method="post" asp-action="Pay" autocomplete="off">
     <input type="hidden" name="subscriberNo" value="@ViewBag.SubscriberNo" />
     <input type="hidden" name="billType" value="@ViewBag.BillType" />
     <input type="hidden" name="amount" value="@ViewBag.Amount" />
-    
-    <div>
-        <label for="cardNumber">Kart Numarası</label><br />
-        <input id="cardNumber" name="cardNumber" inputmode="numeric" placeholder="4111 1111 1111 1111" />
-    </div>
-    <div>
-        <label for="expiry">Son Kullanma (AA/YY)</label><br />
-        <input id="expiry" name="expiry" inputmode="numeric" placeholder="12/30" />
-    </div>
-    <div>
-        <label for="cvv">CVV</label><br />
-        <input id="cvv" name="cvv" type="password" inputmode="numeric" />
-    </div>
 
-    <button type="submit">Öde</button>
-    
+    <h1 class="h3 fw-bold text-center mb-4">Fatura Ödeme</h1>
+    <section class="bill-summary mb-4">
+        <h2 class="h5 fw-bold mb-3">Fatura Bilgileri</h2>
+        <dl class="mb-0">
+            <div><dt>Abone Numarası</dt><dd>@ViewBag.SubscriberNo</dd></div>
+            <div>
+                <dt>Fatura Türü</dt>
+                <dd>
+                    @switch (ViewBag.BillType)
+                    {
+                        case "Elektrik":
+                            <svg class="power" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z" /></svg>
+                            break;
+                        case "Su":
+                            <svg class="water" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C9 6 5 10 5 14a7 7 0 0 0 14 0c0-4-4-8-7-12ZM9 14q0 2 2 3" /></svg>
+                            break;
+                        case "Doğalgaz":
+                            <svg class="gas" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2c1 5-3 7-3 10-2-1-2-3-2-4-6 8 0 14 5 14 9 0 10-12 0-20ZM12 21q-5-2 0-8 5 6 0 8Z" /></svg>
+                            break;
+                    }
+                    @ViewBag.BillType
+                </dd>
+            </div>
+            <div class="bill-total">
+                <dt>Ödenecek Tutar</dt>
+                <dd>@amount.ToString("N2", tr) TL</dd>
+            </div>
+        </dl>
+    </section>
+
+    <h2 class="h5 fw-bold mb-3">Kart Bilgileri</h2>
+    <div id="paymentError" class="alert alert-danger" role="alert" aria-atomic="true">@ViewBag.Error</div>
+    <div class="row g-3">
+        <div class="col-12">
+            <label class="form-label" for="cardNumber">Kart Numarası</label>
+            <input class="form-control" id="cardNumber" name="cardNumber" inputmode="numeric"
+                   placeholder="0000 0000 0000 0000" aria-describedby="paymentError paymentNotice" />
+        </div>
+        <div class="col-7 col-sm-6">
+            <label class="form-label" for="expiry">Son Kullanma Tarihi</label>
+            <input class="form-control" id="expiry" name="expiry" inputmode="numeric" placeholder="AA/YY" />
+        </div>
+        <div class="col-5 col-sm-6">
+            <label class="form-label" for="cvv">CVV</label>
+            <input class="form-control" id="cvv" name="cvv" type="password" inputmode="numeric" placeholder="***" />
+        </div>
+    </div>
+    <p id="paymentNotice" class="my-3">Bu uygulama eğitim amaçlıdır. Lütfen gerçek kart bilgilerinizi kullanmayınız.</p>
+    <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary">Ödemeyi Tamamla</button>
+        <a asp-controller="Bill" asp-action="Index" asp-route-subscriberNo="@ViewBag.SubscriberNo"
+           class="btn btn-outline-secondary">Geri Dön</a>
+    </div>
 </form>
 <script>
 const kart = document.getElementById("cardNumber");

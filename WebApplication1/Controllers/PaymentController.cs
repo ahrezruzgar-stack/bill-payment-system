@@ -13,16 +13,18 @@ public class PaymentController : Controller
     private readonly HttpClient _http;
     private readonly IReceiptService _receipts;
     private readonly ILogger<PaymentController> _logger;
+    private readonly IWebHostEnvironment _environment;
 
     public PaymentController(AppDbContext db, CardValidator validator,
                              IHttpClientFactory factory, ReceiptService receipts,
-                             ILogger<PaymentController> logger)
+                             ILogger<PaymentController> logger, IWebHostEnvironment environment)
     {
         _db = db;
         _validator = validator;
         _http = factory.CreateClient("mock");
         _receipts = receipts;
         _logger = logger;
+        _environment = environment;
     }
 
     [HttpGet]
@@ -38,8 +40,25 @@ public class PaymentController : Controller
     public async Task<IActionResult> Pay(string subscriberNo, string billType, decimal amount,
                                          [FromForm] string? cardNumber, [FromForm] string? expiry, [FromForm] string? cvv)
     {
+        // Scalar model binding can silently select the first of several submitted values.
+        var form = Request.HasFormContentType ? await Request.ReadFormAsync() : null;
+        var expiryCount = form?[nameof(expiry)].Count ?? 0;
+        if (form?[nameof(cardNumber)].Count != 1) cardNumber = null;
+        if (expiryCount != 1) expiry = null;
+        if (form?[nameof(cvv)].Count != 1) cvv = null;
+
         var digits = (cardNumber ?? "").Replace(" ", "").Replace("-", "");
-        var error = _validator.Validate(digits, expiry, cvv);
+        var error = _validator.Validate(digits, expiry, cvv, out var outcome);
+        if (error == null && !ModelState.IsValid)
+            error = "Ödeme bilgileri geçersiz.";
+
+        if (_environment.IsDevelopment())
+        {
+            if (expiryCount > 1) outcome = ExpiryOutcome.Malformed;
+            _logger.LogInformation(
+                "Payment validation: trace={TraceId} expiry={ExpiryOutcome} allowed={Allowed} timestamp={Timestamp:O}",
+                HttpContext.TraceIdentifier, outcome.ToString().ToLowerInvariant(), error == null, DateTimeOffset.UtcNow);
+        }
 
         if (error != null)
         {

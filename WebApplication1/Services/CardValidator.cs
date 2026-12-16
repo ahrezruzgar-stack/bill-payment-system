@@ -2,28 +2,44 @@ using System.Text.RegularExpressions;
 
 namespace WebApplication1.Services;
 
+public enum ExpiryOutcome { Valid, Expired, Missing, Malformed }
+
 public class CardValidator
 {
-    public string? ValidateExpiry(string? expiry)
+    public static ExpiryOutcome CheckExpiry(string? expiry, DateTime today)
     {
-        if (expiry is null || !Regex.IsMatch(expiry, @"\A(0[1-9]|1[0-2])/[0-9]{2}\z"))
-            return "Geçerli bir son kullanma tarihi giriniz.";
+        if (string.IsNullOrWhiteSpace(expiry))
+            return ExpiryOutcome.Missing;
+        if (!Regex.IsMatch(expiry, @"\A(0[1-9]|1[0-2])/[0-9]{2}\z"))
+            return ExpiryOutcome.Malformed;
 
         var month = int.Parse(expiry[..2]);
         var year = 2000 + int.Parse(expiry[3..]);
-        var today = DateTime.Today;
         if (year < today.Year || (year == today.Year && month < today.Month))
-            return "Kartınızın son kullanma tarihi geçmiştir.";
+            return ExpiryOutcome.Expired;
 
-        return null;
+        return ExpiryOutcome.Valid;
     }
 
-    public string? Validate(string digits, string? expiry, string? cvv)
+    private static string? ExpiryError(ExpiryOutcome outcome) => outcome switch
     {
+        ExpiryOutcome.Valid => null,
+        ExpiryOutcome.Expired => "Kartınızın son kullanma tarihi geçmiştir.",
+        _ => "Geçerli bir son kullanma tarihi giriniz."
+    };
+
+    public string? ValidateExpiry(string? expiry) => ExpiryError(CheckExpiry(expiry, DateTime.Today));
+
+    public string? Validate(string digits, string? expiry, string? cvv) =>
+        Validate(digits, expiry, cvv, out _);
+
+    public string? Validate(string digits, string? expiry, string? cvv, out ExpiryOutcome outcome)
+    {
+        outcome = CheckExpiry(expiry, DateTime.Today);
         if (!IsValid(digits))
             return "Kart numarası geçersiz.";
 
-        var error = ValidateExpiry(expiry);
+        var error = ExpiryError(outcome);
         if (error != null)
             return error;
 
