@@ -9,10 +9,13 @@ public class CardValidatorTests(LocalizedServices services) : IClassFixture<Loca
     private const string Mastercard = "5555555555554444";
     private const string Amex = "378282246310005";
 
-    [Fact]
-    public void ValidLuhnNumberIsAccepted()
+    [Theory]
+    [InlineData("4111111111119")]
+    [InlineData("41111111111114")]
+    [InlineData(Visa)]
+    public void ValidLuhnNumberIsAccepted(string number)
     {
-        Assert.True(validator.IsValid(Visa));
+        Assert.True(validator.IsValid(number));
     }
 
     [Fact]
@@ -26,6 +29,9 @@ public class CardValidatorTests(LocalizedServices services) : IClassFixture<Loca
     [InlineData(null)]
     [InlineData("")]
     [InlineData("000000000000")]
+    [InlineData("411111111117")]
+    [InlineData("4111")]
+    [InlineData("4111abcd11111111")]
     [InlineData("00000000000000000000")]
     [InlineData("411111111111111X")]
     [InlineData("4111 1111 1111 1111")]
