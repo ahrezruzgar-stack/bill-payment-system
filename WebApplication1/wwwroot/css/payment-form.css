@@ -1,0 +1,70 @@
+.payment-card {
+    max-width: 600px;
+    margin-block: 24px;
+    padding: clamp(16px, 4vw, 32px);
+    color: var(--payora-navy);
+    background: var(--payora-white);
+    border: 1px solid #e1e8ef;
+    border-radius: 18px;
+    box-shadow: var(--payora-shadow);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+.payment-card .bill-summary {
+    padding: clamp(12px, 3vw, 20px);
+    border-radius: var(--payora-radius);
+    background: var(--payora-bg);
+}
+.payment-card dl div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+.payment-card dt { font-weight: 400; color: #52677c; }
+.payment-card dd { margin: 0 0 0 auto; font-weight: 600; overflow-wrap: anywhere; }
+.payment-card .bill-total { border-top: 1px solid #dce4ec; margin-top: 12px; padding-top: 12px; }
+.payment-card .bill-total dd { font-size: clamp(20px, 4vw, 24px); font-weight: 700; }
+.payment-card svg {
+    width: 30px;
+    height: 30px;
+    margin-right: 4px;
+    padding: 6px;
+    border-radius: 8px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.payment-card .power { color: #b47e00; background: #fff4d6; }
+.payment-card .water { color: #1368aa; background: #e5f3ff; }
+.payment-card .gas { color: #d45319; background: #ffede5; }
+.payment-card .alert:empty { margin: 0; padding: 0; border: 0; }
+.payment-card .form-label { font-weight: 600; }
+.payment-card .form-control, .payment-card .btn {
+    min-height: 46px;
+    border-radius: var(--payora-radius);
+}
+.payment-card .form-control { font-size: 16px; border-color: #b7c7d7; }
+.payment-card .form-control:focus { border-color: var(--payora-teal); box-shadow: 0 0 0 3px #0d948828; }
+.payment-card #paymentNotice { font-size: 13px; color: #52677c; }
+.payment-card .btn {
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 600;
+    --bs-btn-color: var(--payora-navy);
+    --bs-btn-border-color: var(--payora-navy);
+    --bs-btn-hover-bg: #eaf0f6;
+    --bs-btn-hover-color: var(--payora-navy);
+    --bs-btn-hover-border-color: var(--payora-navy);
+}
+.payment-card .btn-primary {
+    --bs-btn-bg: var(--payora-navy);
+    --bs-btn-color: white;
+    --bs-btn-hover-bg: var(--payora-dark);
+    --bs-btn-hover-color: white;
+}
+.payment-card .btn:focus-visible { outline: 3px solid var(--payora-teal); outline-offset: 2px; }

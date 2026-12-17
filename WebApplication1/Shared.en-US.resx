@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Inquiry" xml:space="preserve"><value>Find a bill</value></data>
+  <data name="History" xml:space="preserve"><value>Payment history</value></data>
+  <data name="Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Privacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Error" xml:space="preserve"><value>Error</value></data>
+  <data name="ErrorMessage" xml:space="preserve"><value>An error occurred while processing your request.</value></data>
+  <data name="RequestId" xml:space="preserve"><value>Request ID</value></data>
+  <data name="Skip" xml:space="preserve"><value>Skip to content</value></data>
+  <data name="MainMenu" xml:space="preserve"><value>Main menu</value></data>
+  <data name="Brand" xml:space="preserve"><value>Payora home</value></data>
+  <data name="Toggle" xml:space="preserve"><value>Toggle navigation</value></data>
+  <data name="Footer" xml:space="preserve"><value>Footer navigation</value></data>
+  <data name="Tagline" xml:space="preserve"><value>All your bills in one place.</value></data>
+  <data name="System" xml:space="preserve"><value>Bill Payment System</value></data>
+  <data name="School" xml:space="preserve"><value>Çukurova University • Computer Engineering</value></data>
+  <data name="Disclaimer" xml:space="preserve"><value>This is an educational simulation. No real payments are processed.</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Welcome to Payora</value></data>
+  <data name="Intro" xml:space="preserve"><value>Look up and pay your electricity, water and natural gas bills, or review past payments.</value></data>
+  <data name="Types" xml:space="preserve"><value>Bill types</value></data>
+  <data name="Elektrik" xml:space="preserve"><value>Electricity</value></data>
+  <data name="Su" xml:space="preserve"><value>Water</value></data>
+  <data name="Doğalgaz" xml:space="preserve"><value>Natural gas</value></data>
+  <data name="How" xml:space="preserve"><value>How it works</value></data>
+  <data name="Step1" xml:space="preserve"><value>Enter your subscriber number to find your bill.</value></data>
+  <data name="Step2" xml:space="preserve"><value>Enter your test card details to complete the payment.</value></data>
+  <data name="Step3" xml:space="preserve"><value>View or download your PDF receipt.</value></data>
+  <data name="InquiryHint" xml:space="preserve"><value>Enter your subscriber number to see unpaid bills.</value></data>
+  <data name="Subscriber" xml:space="preserve"><value>Subscriber number</value></data>
+  <data name="EnterNumber" xml:space="preserve"><value>Enter your subscriber number</value></data>
+  <data name="Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="MissingNumber" xml:space="preserve"><value>Please enter your subscriber number.</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>The billing service is unavailable. Please try again later.</value></data>
+  <data name="NoBills" xml:space="preserve"><value>No unpaid bills found for this subscriber number.</value></data>
+  <data name="Unpaid" xml:space="preserve"><value>Unpaid bills</value></data>
+  <data name="Number" xml:space="preserve"><value>Subscriber no.</value></data>
+  <data name="Type" xml:space="preserve"><value>Bill type</value></data>
+  <data name="Amount" xml:space="preserve"><value>Amount</value></data>
+  <data name="Action" xml:space="preserve"><value>Action</value></data>
+  <data name="Pay" xml:space="preserve"><value>Pay</value></data>
+  <data name="HistoryHint" xml:space="preserve"><value>View past payments and download your receipts.</value></data>
+  <data name="FilterPayments" xml:space="preserve"><value>Filter payments</value></data>
+  <data name="SearchNumber" xml:space="preserve"><value>Enter a subscriber number</value></data>
+  <data name="AllBills" xml:space="preserve"><value>All bills</value></data>
+  <data name="Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>No payments match your search.</value></data>
+  <data name="ClearFilters" xml:space="preserve"><value>Clear filters</value></data>
+  <data name="Empty" xml:space="preserve"><value>No payments yet</value></data>
+  <data name="First" xml:space="preserve"><value>Your receipt will appear here after your first payment.</value></data>
+  <data name="Date" xml:space="preserve"><value>Payment date</value></data>
+  <data name="Time" xml:space="preserve"><value>Payment time</value></data>
+  <data name="Card" xml:space="preserve"><value>Card</value></data>
+  <data name="ReceiptNo" xml:space="preserve"><value>Receipt no.</value></data>
+  <data name="Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Paid" xml:space="preserve"><value>Successful</value></data>
+  <data name="View" xml:space="preserve"><value>View</value></data>
+  <data name="Download" xml:space="preserve"><value>Download PDF</value></data>
+  <data name="NewTab" xml:space="preserve"><value>opens in a new tab</value></data>
+  <data name="OnePayment" xml:space="preserve"><value>{0} payment</value></data>
+  <data name="Payments" xml:space="preserve"><value>{0} payments</value></data>
+  <data name="Payment" xml:space="preserve"><value>Pay bill</value></data>
+  <data name="Details" xml:space="preserve"><value>Bill details</value></data>
+  <data name="Due" xml:space="preserve"><value>Amount due</value></data>
+  <data name="Cards" xml:space="preserve"><value>Card details</value></data>
+  <data name="CardNumber" xml:space="preserve"><value>Card number</value></data>
+  <data name="Expiry" xml:space="preserve"><value>Expiry date</value></data>
+  <data name="MonthYear" xml:space="preserve"><value>MM/YY</value></data>
+  <data name="Notice" xml:space="preserve"><value>This is an educational simulation. Please do not use real card details.</value></data>
+  <data name="Submit" xml:space="preserve"><value>Complete payment</value></data>
+  <data name="Back" xml:space="preserve"><value>Go back</value></data>
+  <data name="InvalidCard" xml:space="preserve"><value>Invalid card number.</value></data>
+  <data name="Expired" xml:space="preserve"><value>Your card has expired.</value></data>
+  <data name="InvalidExpiry" xml:space="preserve"><value>Enter a valid expiry date.</value></data>
+  <data name="InvalidCvv" xml:space="preserve"><value>CVV must contain {0} digits.</value></data>
+  <data name="InvalidBill" xml:space="preserve"><value>We could not verify the bill. Please look it up again.</value></data>
+  <data name="InvalidPayment" xml:space="preserve"><value>Invalid payment details.</value></data>
+  <data name="AlreadyPaid" xml:space="preserve"><value>This bill has already been paid. View your receipt in payment history.</value></data>
+  <data name="Mismatch" xml:space="preserve"><value>We could not verify the bill or amount. Please look it up again.</value></data>
+  <data name="Failed" xml:space="preserve"><value>An error occurred during payment.</value></data>
+  <data name="PdfFailed" xml:space="preserve"><value>We could not generate your receipt. Your payment was saved. Please try again later from payment history.</value></data>
+  <data name="Receipt" xml:space="preserve"><value>Receipt</value></data>
+  <data name="Success" xml:space="preserve"><value>Payment successful</value></data>
+  <data name="SuccessTitle" xml:space="preserve"><value>Payment successful</value></data>
+  <data name="SuccessText" xml:space="preserve"><value>Your bill has been paid.</value></data>
+  <data name="AmountPaid" xml:space="preserve"><value>Amount paid</value></data>
+  <data name="ReceiptNumber" xml:space="preserve"><value>Receipt number</value></data>
+  <data name="DownloadReceipt" xml:space="preserve"><value>Download receipt (PDF)</value></data>
+  <data name="GoHistory" xml:space="preserve"><value>Go to payment history</value></data>
+  <data name="NewBill" xml:space="preserve"><value>Find another bill</value></data>
+  <data name="Simulation" xml:space="preserve"><value>This payment was simulated.</value></data>
+  <data name="PdfSystem" xml:space="preserve"><value>BILL PAYMENT SYSTEM</value></data>
+  <data name="PdfPaid" xml:space="preserve"><value>PAYMENT SUCCESSFUL</value></data>
+  <data name="PdfTitle" xml:space="preserve"><value>PAYMENT RECEIPT</value></data>
+  <data name="PdfReceipt" xml:space="preserve"><value>RECEIPT DETAILS</value></data>
+  <data name="PdfBill" xml:space="preserve"><value>BILL DETAILS</value></data>
+  <data name="PdfPayment" xml:space="preserve"><value>PAYMENT DETAILS</value></data>
+  <data name="Method" xml:space="preserve"><value>Payment method</value></data>
+  <data name="ByCard" xml:space="preserve"><value>Card payment</value></data>
+  <data name="Total" xml:space="preserve"><value>TOTAL PAID</value></data>
+  <data name="Electronic" xml:space="preserve"><value>This document was generated electronically.</value></data>
+  <data name="Simulated" xml:space="preserve"><value>This receipt was generated in a simulation.</value></data>
+  <data name="Money" xml:space="preserve"><value>{0:N2} TRY</value></data>
+  <data name="DateFormat" xml:space="preserve"><value>MM/dd/yyyy</value></data>
+  <data name="TimeFormat" xml:space="preserve"><value>h:mm:ss tt</value></data>
+  <data name="ShortTime" xml:space="preserve"><value>h:mm tt</value></data>
+  <data name="Project" xml:space="preserve"><value>Project</value></data>
+  <data name="University" xml:space="preserve"><value>University</value></data>
+  <data name="UniversityName" xml:space="preserve"><value>Çukurova University</value></data>
+  <data name="Department" xml:space="preserve"><value>Department</value></data>
+  <data name="DeptName" xml:space="preserve"><value>Computer Engineering</value></data>
+  <data name="Course" xml:space="preserve"><value>Course</value></data>
+  <data name="Team" xml:space="preserve"><value>Project team</value></data>
+  <data name="About" xml:space="preserve"><value>We developed Payora for our university engineering design project. This educational simulation lets you look up bills, pay with a test card and download PDF receipts.</value></data>
+  <data name="PrivacyIntro" xml:space="preserve"><value>Payora is a bill payment simulation developed at Çukurova University for education and demonstration. No real payments are made and your card is never charged.</value></data>
+  <data name="WhichCard" xml:space="preserve"><value>Which card details should I use?</value></data>
+  <data name="OnlyTest" xml:space="preserve"><value>Use fictional test card details only.</value></data>
+  <data name="NeverReal" xml:space="preserve"><value>Never enter your real card number, expiry date or security code (CVV).</value></data>
+  <data name="Stored" xml:space="preserve"><value>What does a payment record contain?</value></data>
+  <data name="Records" xml:space="preserve"><value>Payora stores completed simulations in SQLite. Each record includes the subscriber number, bill type, amount, payment date and time, and receipt number.</value></data>
+  <data name="HowCard" xml:space="preserve"><value>How are card details displayed?</value></data>
+  <data name="Masked" xml:space="preserve"><value>Only the last four digits of the card number are stored. Other digits are masked in payment history and PDF receipts. The CVV and expiry date are used for validation and are never stored in the payment database.</value></data>
+  <data name="ReceiptMissing" xml:space="preserve"><value>Payment record not found.</value></data>
+</root>

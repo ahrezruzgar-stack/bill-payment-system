@@ -1,48 +1,91 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var links = new[]
+    {
+        (Controller: "Home", Action: "Index", Label: "Home"),
+        (Controller: "Bill", Action: "Index", Label: "Inquiry"),
+        (Controller: "Payment", Action: "History", Label: "History"),
+        (Controller: "Home", Action: "Contact", Label: "Contact")
+    };
+    var current = links.FirstOrDefault(link => link.Controller == controller && link.Action == action);
+    var title = ViewData["Title"];
+    var culture = System.Globalization.CultureInfo.CurrentUICulture.Name;
+    var returnUrl = Context.Request.Method == "POST" && action == "Pay"
+        ? Url.Action("Pay", "Payment", new { subscriberNo = ViewData["SubscriberNo"], billType = ViewData["BillType"] })
+        : $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
+}
+<!DOCTYPE html>
+<html lang="@culture">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Ana Sayfa</title>
+    <title>@title | Payora</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/favicon.svg" asp-append-version="true" />
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebApplication1.styles.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Bill" asp-action="Index">Fatura Sorgula</a>
-                        </li>
-                        <li class="nav-item">
-                             <a class="nav-link text-dark" asp-controller="Payment" asp-action="History">Ödeme Geçmişi</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark">İletişim</a>
-                        </li>
-                    </ul>
+<body class="payora-shell">
+    <a class="visually-hidden-focusable skip-content" href="#main-content">@L["Skip"]</a>
+    <header class="payora-header">
+        <nav class="container navbar navbar-expand-lg" aria-label="@L["MainMenu"]">
+            <a class="payora-brand" asp-controller="Home" asp-action="Index" aria-label="@L["Brand"]">
+                <img src="~/images/payora.svg" asp-append-version="true" width="44" height="44" alt="" />
+                <span>Payora<small>@L["System"]</small></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#payora-menu"
+                    aria-controls="payora-menu" aria-expanded="false" aria-label="@L["Toggle"]">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="payora-menu">
+                <div class="navbar-nav">
+                    @foreach (var link in links)
+                    {
+                        <a asp-controller="@link.Controller" asp-action="@link.Action"
+                           aria-current="@(current == link ? "page" : null)">@L[link.Label]</a>
+                    }
                 </div>
+                <form asp-controller="Home" asp-action="Language" method="post"
+                      class="language-picker btn-group ms-lg-3 my-2" aria-label="@L["Language"]">
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button class="btn btn-sm btn-outline-primary" name="culture" value="tr-TR"
+                            lang="tr" disabled="@(culture == "tr-TR")">Türkçe</button>
+                    <button class="btn btn-sm btn-outline-primary" name="culture" value="en-US"
+                            lang="en" disabled="@(culture == "en-US")">English</button>
+                </form>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
+    <main id="main-content" tabindex="-1" class="container pb-3">
+        @RenderBody()
+    </main>
+    <footer class="payora-footer">
         <div class="container">
-            &copy; 2026 - WebApplication1 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <div class="footer-row">
+                <div>
+                    <a class="payora-brand" asp-controller="Home" asp-action="Index" aria-label="@L["Brand"]">
+                        <img src="~/images/payora-light.svg" asp-append-version="true" width="33" height="33" alt="" />
+                        Payora
+                    </a>
+                    <p>@L["Tagline"]</p>
+                </div>
+                <nav aria-label="@L["Footer"]">
+                    @foreach (var link in links)
+                    {
+                        <a asp-controller="@link.Controller" asp-action="@link.Action">@L[link.Label]</a>
+                    }
+                    <a asp-controller="Home" asp-action="Privacy"
+                       aria-current="@(controller == "Home" && action == "Privacy" ? "page" : null)">@L["Privacy"]</a>
+                </nav>
+            </div>
+            <div class="footer-meta">
+                <span>© @DateTime.Now.Year Payora | @L["System"]</span>
+                <span>@L["School"]</span>
+                <span lang="en">CEN317 Engineering Design</span>
+            </div>
+            <p class="disclaimer">@L["Disclaimer"]</p>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

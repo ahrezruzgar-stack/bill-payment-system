@@ -1,6 +1,18 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = L["Privacy"];
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<article class="project-info mx-auto my-4 p-4 p-md-5 bg-white rounded-4 border">
+    <h1 class="h2 fw-bold mb-3">@L["Privacy"]</h1>
+    <p>@L["PrivacyIntro"]</p>
+
+    <h2 class="h5 fw-bold mt-4">@L["WhichCard"]</h2>
+    <p><strong>@L["OnlyTest"]</strong>
+        @L["NeverReal"]</p>
+
+    <h2 class="h5 fw-bold mt-4">@L["Stored"]</h2>
+    <p>@L["Records"]</p>
+
+    <h2 class="h5 fw-bold mt-4">@L["HowCard"]</h2>
+    <p class="mb-0">@L["Masked"]</p>
+</article>
