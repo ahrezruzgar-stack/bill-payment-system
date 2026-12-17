@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Home" xml:space="preserve"><value>Ana Sayfa</value></data>
+  <data name="Inquiry" xml:space="preserve"><value>Fatura Sorgula</value></data>
+  <data name="History" xml:space="preserve"><value>Ödeme Geçmişi</value></data>
+  <data name="Contact" xml:space="preserve"><value>İletişim</value></data>
+  <data name="Privacy" xml:space="preserve"><value>Gizlilik</value></data>
+  <data name="Error" xml:space="preserve"><value>Hata</value></data>
+  <data name="ErrorMessage" xml:space="preserve"><value>İsteğiniz işlenirken bir hata oluştu.</value></data>
+  <data name="RequestId" xml:space="preserve"><value>İstek numarası</value></data>
+  <data name="Skip" xml:space="preserve"><value>İçeriğe geç</value></data>
+  <data name="MainMenu" xml:space="preserve"><value>Ana menü</value></data>
+  <data name="Brand" xml:space="preserve"><value>Payora ana sayfa</value></data>
+  <data name="Toggle" xml:space="preserve"><value>Menüyü aç veya kapat</value></data>
+  <data name="Footer" xml:space="preserve"><value>Alt menü</value></data>
+  <data name="Tagline" xml:space="preserve"><value>Faturalarınız, tek noktada.</value></data>
+  <data name="System" xml:space="preserve"><value>Fatura Ödeme Sistemi</value></data>
+  <data name="School" xml:space="preserve"><value>Çukurova Üniversitesi • Bilgisayar Mühendisliği</value></data>
+  <data name="Disclaimer" xml:space="preserve"><value>Bu uygulama eğitim amaçlı bir simülasyondur. Gerçek ödeme işlemi gerçekleştirilmez.</value></data>
+  <data name="Language" xml:space="preserve"><value>Dil</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Payora'ya Hoş Geldiniz</value></data>
+  <data name="Intro" xml:space="preserve"><value>Elektrik, su ve doğalgaz faturalarınızı sorgulayabilir, ödemelerinizi gerçekleştirebilir ve geçmiş işlemlerinize ulaşabilirsiniz.</value></data>
+  <data name="Types" xml:space="preserve"><value>Fatura Türleri</value></data>
+  <data name="Elektrik" xml:space="preserve"><value>Elektrik</value></data>
+  <data name="Su" xml:space="preserve"><value>Su</value></data>
+  <data name="Doğalgaz" xml:space="preserve"><value>Doğalgaz</value></data>
+  <data name="How" xml:space="preserve"><value>Nasıl Çalışır?</value></data>
+  <data name="Step1" xml:space="preserve"><value>Abone numaranızı girerek faturanızı sorgulayın.</value></data>
+  <data name="Step2" xml:space="preserve"><value>Test kartı bilgilerinizi girerek ödemenizi tamamlayın.</value></data>
+  <data name="Step3" xml:space="preserve"><value>PDF makbuzunuzu görüntüleyin veya indirin.</value></data>
+  <data name="InquiryHint" xml:space="preserve"><value>Abone numaranızı girerek ödenmemiş faturalarınızı görüntüleyebilirsiniz.</value></data>
+  <data name="Subscriber" xml:space="preserve"><value>Abone Numarası</value></data>
+  <data name="EnterNumber" xml:space="preserve"><value>Abone numaranızı giriniz</value></data>
+  <data name="Search" xml:space="preserve"><value>Sorgula</value></data>
+  <data name="Clear" xml:space="preserve"><value>Temizle</value></data>
+  <data name="MissingNumber" xml:space="preserve"><value>Lütfen abone numaranızı giriniz.</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Fatura servisine şu anda ulaşılamıyor. Lütfen daha sonra tekrar deneyiniz.</value></data>
+  <data name="NoBills" xml:space="preserve"><value>Bu abone numarasına ait ödenmemiş fatura bulunamadı.</value></data>
+  <data name="Unpaid" xml:space="preserve"><value>Ödenmemiş faturalar</value></data>
+  <data name="Number" xml:space="preserve"><value>Abone No</value></data>
+  <data name="Type" xml:space="preserve"><value>Fatura Türü</value></data>
+  <data name="Amount" xml:space="preserve"><value>Tutar</value></data>
+  <data name="Action" xml:space="preserve"><value>İşlem</value></data>
+  <data name="Pay" xml:space="preserve"><value>Öde</value></data>
+  <data name="HistoryHint" xml:space="preserve"><value>Geçmiş ödemelerinizi görüntüleyebilir ve makbuzlarınızı indirebilirsiniz.</value></data>
+  <data name="FilterPayments" xml:space="preserve"><value>Ödemeleri filtrele</value></data>
+  <data name="SearchNumber" xml:space="preserve"><value>Abone numarası giriniz</value></data>
+  <data name="AllBills" xml:space="preserve"><value>Tüm Faturalar</value></data>
+  <data name="Filter" xml:space="preserve"><value>Filtrele</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>Aramanıza uygun ödeme bulunamadı.</value></data>
+  <data name="ClearFilters" xml:space="preserve"><value>Filtreleri Temizle</value></data>
+  <data name="Empty" xml:space="preserve"><value>Henüz ödemeniz yok</value></data>
+  <data name="First" xml:space="preserve"><value>İlk ödemenizi tamamladığınızda makbuzunuz burada görünecek.</value></data>
+  <data name="Date" xml:space="preserve"><value>Ödeme Tarihi</value></data>
+  <data name="Time" xml:space="preserve"><value>Ödeme Saati</value></data>
+  <data name="Card" xml:space="preserve"><value>Kart Bilgisi</value></data>
+  <data name="ReceiptNo" xml:space="preserve"><value>Makbuz No</value></data>
+  <data name="Status" xml:space="preserve"><value>Durum</value></data>
+  <data name="Actions" xml:space="preserve"><value>İşlemler</value></data>
+  <data name="Paid" xml:space="preserve"><value>Başarılı</value></data>
+  <data name="View" xml:space="preserve"><value>Görüntüle</value></data>
+  <data name="Download" xml:space="preserve"><value>PDF İndir</value></data>
+  <data name="NewTab" xml:space="preserve"><value>yeni sekmede açılır</value></data>
+  <data name="OnePayment" xml:space="preserve"><value>{0} ödeme</value></data>
+  <data name="Payments" xml:space="preserve"><value>{0} ödeme</value></data>
+  <data name="Payment" xml:space="preserve"><value>Fatura Ödeme</value></data>
+  <data name="Details" xml:space="preserve"><value>Fatura Bilgileri</value></data>
+  <data name="Due" xml:space="preserve"><value>Ödenecek Tutar</value></data>
+  <data name="Cards" xml:space="preserve"><value>Kart Bilgileri</value></data>
+  <data name="CardNumber" xml:space="preserve"><value>Kart Numarası</value></data>
+  <data name="Expiry" xml:space="preserve"><value>Son Kullanma Tarihi</value></data>
+  <data name="MonthYear" xml:space="preserve"><value>AA/YY</value></data>
+  <data name="Notice" xml:space="preserve"><value>Bu uygulama eğitim amaçlıdır. Lütfen gerçek kart bilgilerinizi kullanmayınız.</value></data>
+  <data name="Submit" xml:space="preserve"><value>Ödemeyi Tamamla</value></data>
+  <data name="Back" xml:space="preserve"><value>Geri Dön</value></data>
+  <data name="InvalidCard" xml:space="preserve"><value>Kart numarası geçersiz.</value></data>
+  <data name="Expired" xml:space="preserve"><value>Kartınızın son kullanma tarihi geçmiştir.</value></data>
+  <data name="InvalidExpiry" xml:space="preserve"><value>Geçerli bir son kullanma tarihi giriniz.</value></data>
+  <data name="InvalidCvv" xml:space="preserve"><value>CVV {0} rakamdan oluşmalıdır.</value></data>
+  <data name="InvalidBill" xml:space="preserve"><value>Fatura doğrulanamadı. Lütfen tekrar sorgulayın.</value></data>
+  <data name="InvalidPayment" xml:space="preserve"><value>Ödeme bilgileri geçersiz.</value></data>
+  <data name="AlreadyPaid" xml:space="preserve"><value>Bu fatura zaten ödenmiş. Makbuzunuzu Ödeme Geçmişi sayfasından görüntüleyebilirsiniz.</value></data>
+  <data name="Mismatch" xml:space="preserve"><value>Fatura veya tutar doğrulanamadı. Lütfen tekrar sorgulayın.</value></data>
+  <data name="Failed" xml:space="preserve"><value>Ödeme sırasında hata oluştu.</value></data>
+  <data name="PdfFailed" xml:space="preserve"><value>Makbuz oluşturulamadı. Ödemeniz kayıtlıdır. Lütfen daha sonra Ödeme Geçmişi sayfasından tekrar deneyin.</value></data>
+  <data name="Receipt" xml:space="preserve"><value>Makbuz</value></data>
+  <data name="Success" xml:space="preserve"><value>Ödeme Başarılı</value></data>
+  <data name="SuccessTitle" xml:space="preserve"><value>Ödemeniz Başarıyla Gerçekleşti</value></data>
+  <data name="SuccessText" xml:space="preserve"><value>Fatura ödemeniz başarıyla tamamlandı.</value></data>
+  <data name="AmountPaid" xml:space="preserve"><value>Ödenen Tutar</value></data>
+  <data name="ReceiptNumber" xml:space="preserve"><value>Makbuz Numarası</value></data>
+  <data name="DownloadReceipt" xml:space="preserve"><value>Dijital Makbuzu İndir (PDF)</value></data>
+  <data name="GoHistory" xml:space="preserve"><value>Ödeme Geçmişine Git</value></data>
+  <data name="NewBill" xml:space="preserve"><value>Yeni Fatura Sorgula</value></data>
+  <data name="Simulation" xml:space="preserve"><value>Bu işlem bir simülasyon ortamında gerçekleştirilmiştir.</value></data>
+  <data name="PdfSystem" xml:space="preserve"><value>FATURA ÖDEME SİSTEMİ</value></data>
+  <data name="PdfPaid" xml:space="preserve"><value>ÖDEME BAŞARILI</value></data>
+  <data name="PdfTitle" xml:space="preserve"><value>ÖDEME MAKBUZU</value></data>
+  <data name="PdfReceipt" xml:space="preserve"><value>MAKBUZ BİLGİLERİ</value></data>
+  <data name="PdfBill" xml:space="preserve"><value>FATURA BİLGİLERİ</value></data>
+  <data name="PdfPayment" xml:space="preserve"><value>ÖDEME BİLGİLERİ</value></data>
+  <data name="Method" xml:space="preserve"><value>Ödeme Yöntemi</value></data>
+  <data name="ByCard" xml:space="preserve"><value>Kart ile Ödeme</value></data>
+  <data name="Total" xml:space="preserve"><value>TOPLAM ÖDENEN</value></data>
+  <data name="Electronic" xml:space="preserve"><value>Bu belge elektronik ortamda oluşturulmuştur.</value></data>
+  <data name="Simulated" xml:space="preserve"><value>Bu makbuz bir simülasyon ortamında oluşturulmuştur.</value></data>
+  <data name="Money" xml:space="preserve"><value>{0:N2} TL</value></data>
+  <data name="DateFormat" xml:space="preserve"><value>dd.MM.yyyy</value></data>
+  <data name="TimeFormat" xml:space="preserve"><value>HH:mm:ss</value></data>
+  <data name="ShortTime" xml:space="preserve"><value>HH:mm</value></data>
+  <data name="Project" xml:space="preserve"><value>Proje</value></data>
+  <data name="University" xml:space="preserve"><value>Üniversite</value></data>
+  <data name="UniversityName" xml:space="preserve"><value>Çukurova Üniversitesi</value></data>
+  <data name="Department" xml:space="preserve"><value>Bölüm</value></data>
+  <data name="DeptName" xml:space="preserve"><value>Bilgisayar Mühendisliği</value></data>
+  <data name="Course" xml:space="preserve"><value>Ders</value></data>
+  <data name="Team" xml:space="preserve"><value>Proje Ekibi</value></data>
+  <data name="About" xml:space="preserve"><value>Payora’yı, üniversitedeki mühendislik tasarımı projemiz kapsamında geliştirdik. Bu eğitim simülasyonunda fatura sorgulama, test kartıyla ödeme yapma ve PDF makbuzu indirme adımlarını deneyebilirsiniz.</value></data>
+  <data name="PrivacyIntro" xml:space="preserve"><value>Payora, Çukurova Üniversitesi’nde eğitim ve tanıtım amacıyla geliştirilen bir fatura ödeme simülasyonudur. Uygulamada gerçek ödeme yapılmaz ve kartınızdan para çekilmez.</value></data>
+  <data name="WhichCard" xml:space="preserve"><value>Hangi kart bilgilerini kullanmalıyım?</value></data>
+  <data name="OnlyTest" xml:space="preserve"><value>Yalnızca kurgusal test kartı bilgilerini kullanın.</value></data>
+  <data name="NeverReal" xml:space="preserve"><value>Gerçek kart numaranızı, son kullanma tarihinizi veya güvenlik kodunuzu (CVV) girmeyin.</value></data>
+  <data name="Stored" xml:space="preserve"><value>Ödeme kaydında hangi bilgiler bulunur?</value></data>
+  <data name="Records" xml:space="preserve"><value>Payora, tamamlanan simülasyon işlemlerini SQLite veritabanında saklar. Her ödeme kaydında abone numarası, fatura türü, tutar, ödeme tarihi ve saati ile makbuz numarası bulunur.</value></data>
+  <data name="HowCard" xml:space="preserve"><value>Kart bilgileri nasıl gösterilir?</value></data>
+  <data name="Masked" xml:space="preserve"><value>Kart bilgilerinden yalnızca kart numarasının son dört hanesi ödeme kaydına yazılır. Ödeme geçmişinde ve PDF makbuzunda diğer haneler maskelenir. Uygulama, CVV kodunu ve son kullanma tarihini doğrulama için kullanır ve bu bilgileri ödeme veritabanına kaydetmez.</value></data>
+  <data name="ReceiptMissing" xml:space="preserve"><value>Ödeme kaydı bulunamadı.</value></data>
+</root>

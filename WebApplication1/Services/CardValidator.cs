@@ -1,30 +1,63 @@
+using Microsoft.Extensions.Localization;
+using System.Text.RegularExpressions;
+
 namespace WebApplication1.Services;
 
-public class CardValidator
+public enum ExpiryOutcome { Valid, Expired, Missing, Malformed }
+
+public class CardValidator(IStringLocalizer<Shared> L)
 {
+    public static ExpiryOutcome CheckExpiry(string? expiry, DateTime today)
+    {
+        if (string.IsNullOrWhiteSpace(expiry))
+            return ExpiryOutcome.Missing;
+        if (!Regex.IsMatch(expiry, @"\A(0[1-9]|1[0-2])/[0-9]{2}\z"))
+            return ExpiryOutcome.Malformed;
+
+        var month = int.Parse(expiry[..2]);
+        var year = 2000 + int.Parse(expiry[3..]);
+        if (year < today.Year || (year == today.Year && month < today.Month))
+            return ExpiryOutcome.Expired;
+
+        return ExpiryOutcome.Valid;
+    }
+
+    private string? ExpiryError(ExpiryOutcome outcome) => outcome switch
+    {
+        ExpiryOutcome.Valid => null,
+        ExpiryOutcome.Expired => L["Expired"].Value,
+        _ => L["InvalidExpiry"].Value
+    };
+
+    public string? ValidateExpiry(string? expiry) => ExpiryError(CheckExpiry(expiry, DateTime.Today));
+
+    public string? Validate(string digits, string? expiry, string? cvv) =>
+        Validate(digits, expiry, cvv, out _);
+
+    public string? Validate(string digits, string? expiry, string? cvv, out ExpiryOutcome outcome)
+    {
+        outcome = CheckExpiry(expiry, DateTime.Today);
+        if (!IsValid(digits))
+            return L["InvalidCard"].Value;
+
+        var error = ExpiryError(outcome);
+        if (error != null)
+            return error;
+
+        var amex = digits.StartsWith("34", StringComparison.Ordinal) ||
+                   digits.StartsWith("37", StringComparison.Ordinal);
+        int length = amex ? 4 : 3;
+        if (cvv == null || cvv.Length != length || !cvv.All(char.IsAsciiDigit))
+            return L["InvalidCvv", length];
+
+        return null;
+    }
+
     public bool IsValid(string cardNumber)
     {    
-        if(cardNumber == null)
-        {
+        if (cardNumber == null || cardNumber.Length is < 13 or > 19 ||
+            !cardNumber.All(char.IsAsciiDigit))
             return false;
-        }
-        // 1. Boşluk ve tireleri temizliyoruz
-        string clean = "";
-        for(int i = 0; i < cardNumber.Length ; i++)
-        {
-            if(cardNumber[i] != ' ' && cardNumber[i] != '-')
-            
-                clean = clean + cardNumber[i];
-            
-        }
-        cardNumber = clean;
-        // 2. Sadece rakam olmalı, en az 13 hane
-        if (cardNumber.Length < 13)
-            return false;
-
-        for(int i = 0; i < cardNumber.Length ; i++){
-        if(cardNumber[i] < '0' || cardNumber[i] > '9'){
-        return false;}}
 
         int sum = 0;
         bool doubleIt = false;

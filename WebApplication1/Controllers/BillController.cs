@@ -1,3 +1,4 @@
+using System.Net;
 using Microsoft.AspNetCore.Mvc;
 using WebApplication1.Models;
 
@@ -19,15 +20,16 @@ public class BillController : Controller
         {
             try
             {
-                var response = await _http.GetAsync($"/api/bills/{subscriberNo}");
-                if (response.IsSuccessStatusCode)
+                using var response = await _http.GetAsync($"/api/bills/{subscriberNo}");
+                if (response.StatusCode is not (HttpStatusCode.NotFound or HttpStatusCode.NoContent))
+                {
+                    response.EnsureSuccessStatusCode();
                     bills = await response.Content.ReadFromJsonAsync<List<Bill>>() ?? new();
-                else
-                    ViewBag.Message = "Bu abone numarasına ait borç bulunamadı.";
+                }
             }
-            catch (HttpRequestException)
+            catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or System.Text.Json.JsonException)
             {
-                ViewBag.Message = "Fatura servisine ulaşılamıyor.";
+                ViewBag.ServiceUnavailable = true;
             }
         }
         ViewBag.SubscriberNo = subscriberNo;

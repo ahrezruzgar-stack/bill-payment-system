@@ -1,48 +1,112 @@
-﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-for details on configuring this project to bundle and minify static web assets. */
-
-a.navbar-brand {
-  white-space: normal;
-  text-align: center;
-  word-break: break-all;
+#main-content { flex: 1 0 auto; min-width: 0; }
+.skip-content:focus { padding: var(--payora-gap); background: white; }
+.payora-header, .payora-footer {
+    font-family: var(--payora-font);
+    color: var(--payora-navy);
 }
-
-a {
-  color: #0077cc;
+.payora-header {
+    margin-bottom: 1rem;
+    background: var(--payora-white);
+    border-bottom: 1px solid #e1e8ef;
+    box-shadow: var(--payora-shadow);
 }
-
-.btn-primary {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+.payora-header .navbar { min-height: 80px; padding: 12px calc(var(--bs-gutter-x) * .5); }
+.payora-header ::deep .payora-brand, .payora-footer ::deep .payora-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--payora-space);
+    vertical-align: middle;
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -.045em;
+    line-height: 1.05;
 }
-
-.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+.payora-brand small {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #53677c;
+    letter-spacing: .025em;
 }
-
-.border-top {
-  border-top: 1px solid #e5e5e5;
+.payora-header ::deep a, .payora-footer ::deep a {
+    text-decoration: none;
+    color: inherit;
 }
-.border-bottom {
-  border-bottom: 1px solid #e5e5e5;
+.navbar-nav { gap: 4px; }
+.payora-header ::deep .language-picker .btn {
+    border-color: #b8d9d6;
+    color: #09675f;
+    font-weight: 550;
 }
-
-.box-shadow {
-  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+.payora-header ::deep .language-picker .btn:hover,
+.payora-header ::deep .language-picker .btn:disabled {
+    background: #09675f;
+    border-color: #09675f;
+    color: white;
+    opacity: 1;
 }
-
-button.accept-policy {
-  font-size: 1rem;
-  line-height: inherit;
+.navbar-nav ::deep a, .navbar-toggler {
+    background: transparent;
+    color: var(--payora-navy);
+    border: 0;
+    border-radius: var(--payora-radius);
+    font-size: 15px;
+    font-weight: 550;
+    text-align: left;
+    padding: 11px 17px;
+    transition: background-color var(--payora-transition), color var(--payora-transition);
 }
+.navbar-toggler { border: 1px solid #dbe4ec; padding: 10px; }
+.navbar-nav ::deep a:hover, .navbar-toggler:hover { background: #eff5f8; }
+.navbar-nav ::deep a[aria-current="page"] {
+    background: #e0f5f1;
+    color: #09675f;
+    font-weight: 650;
+}
+.payora-header ::deep :focus-visible, .payora-footer ::deep a:focus-visible {
+    outline: 3px solid var(--payora-teal);
+    outline-offset: 3px;
+}
+.payora-footer {
+    background: var(--payora-dark);
+    color: #c4d4e2;
+    padding: 24px 0 18px;
+    font-size: 14px;
+}
+.footer-row, .footer-meta, .payora-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--payora-gap);
+}
+.payora-footer ::deep .payora-brand { color: white; font-size: 23px; }
+.payora-footer p { margin: 5px 0 0; }
+.payora-footer nav { gap: 24px; color: #edf4fa; font-weight: 500; }
+.payora-footer nav ::deep a { padding-block: 10px; transition: color var(--payora-transition); }
+.payora-footer nav ::deep a:hover,
+.payora-footer nav ::deep a[aria-current="page"] { color: #65e0cf; text-decoration: underline; text-underline-offset: 4px; }
+.footer-meta {
+    border-top: 1px solid #ffffff26;
+    margin-top: 18px;
+    padding-top: 14px;
+    font-size: 13px;
+}
+.payora-footer .disclaimer { color: #aec1d3; font-size: 12px; margin-top: 8px; }
 
-.footer {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  white-space: nowrap;
-  line-height: 60px;
+@media (max-width: 991.98px) {
+    .payora-header .navbar { min-height: 68px; }
+    .navbar-nav { margin-top: 12px; }
+    .payora-header ::deep .payora-brand { font-size: 24px; }
+    .payora-header ::deep .payora-brand img { width: 38px; height: 38px; }
+    .footer-meta { gap: 5px 16px; justify-content: center; }
+    .payora-footer { text-align: center; }
+}
+@media (max-width: 767.98px) {
+    .footer-row, .footer-meta { flex-direction: column; }
+    .footer-row { gap: 10px; }
+    .payora-footer nav { justify-content: center; gap: 0 18px; }
+    .footer-meta { margin-top: 10px; }
+    .payora-footer .disclaimer { max-width: 42ch; margin-inline: auto; }
 }

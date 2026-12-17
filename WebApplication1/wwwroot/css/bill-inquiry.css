@@ -1,0 +1,82 @@
+.bill-inquiry {
+    max-width: 960px;
+    color: var(--payora-navy);
+    font-variant-numeric: tabular-nums;
+}
+.bill-inquiry h1 { letter-spacing: -.035em; }
+.bill-inquiry p { color: #53677c; }
+.bill-inquiry .inquiry-panel {
+    background: var(--payora-white);
+    border: 1px solid #e1e8ef;
+    border-radius: var(--payora-radius);
+    box-shadow: var(--payora-shadow);
+    font-size: 14px;
+}
+.bill-inquiry .form-control {
+    padding-left: 40px;
+    min-height: 44px;
+    border-radius: var(--payora-radius);
+    border-color: #b7c7d7;
+}
+.bill-inquiry .btn {
+    --bs-btn-color: var(--payora-navy);
+    --bs-btn-border-color: #b7c7d7;
+    --bs-btn-hover-bg: #eaf0f6;
+    --bs-btn-hover-color: var(--payora-navy);
+    --bs-btn-hover-border-color: var(--payora-navy);
+    padding: 11px 22px;
+    font: inherit;
+    font-weight: 600;
+    border-radius: var(--payora-radius);
+}
+.bill-inquiry .btn-primary {
+    --bs-btn-bg: var(--payora-navy);
+    --bs-btn-border-color: var(--payora-navy);
+    --bs-btn-color: white;
+    --bs-btn-hover-bg: var(--payora-dark);
+    --bs-btn-hover-color: white;
+}
+.bill-inquiry .btn:focus-visible { outline: 3px solid var(--payora-teal); outline-offset: 2px; }
+.bill-inquiry svg {
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.bill-inquiry .search-icon {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: #53677c;
+    pointer-events: none;
+}
+.bill-inquiry .table { --bs-table-color: var(--payora-navy); }
+.bill-inquiry th, .bill-inquiry td { padding: 14px 22px; }
+.bill-inquiry th { background: #eaf0f6; font-weight: 600; }
+.bill-inquiry tr:last-child td { border: 0; }
+.bill-inquiry td svg { width: 34px; height: 34px; padding: 7px; margin-right: 5px; border-radius: var(--payora-radius); }
+.bill-inquiry .power { color: #b47e00; background: #fff4d6; }
+.bill-inquiry .water { color: #1368aa; background: #e5f3ff; }
+.bill-inquiry .gas { color: #d45319; background: #ffede5; }
+
+@media (max-width: 767px) {
+    .bill-inquiry th, .bill-inquiry td { padding: 12px; }
+}
+@media (max-width: 575px) {
+    .bill-inquiry .table, .bill-inquiry tbody { display: block; }
+    .bill-inquiry thead { display: none; }
+    .bill-inquiry tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        padding: 14px;
+        gap: 10px;
+    }
+    .bill-inquiry tr + tr { border-top: 1px solid #e1e8ef; }
+    .bill-inquiry td { border: 0; padding: 0; overflow-wrap: anywhere; }
+    .bill-inquiry td:first-child { grid-row: 2; color: #53677c; }
+}

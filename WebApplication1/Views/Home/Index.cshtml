@@ -1,8 +1,54 @@
-﻿@{
-    ViewData["Title"] = "Güneş";
+@{
+    ViewData["Title"] = L["Home"];
 }
+<link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
 
-<div class="text-center">
-    <h1 class="display-4">Hoşgeldiniz</h1>
-    <p> <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="payora-home mx-auto py-3 py-md-4">
+    <header class="text-center">
+        <h1 class="fw-bold">@L["Welcome"]</h1>
+        <p class="mx-auto mb-4">@L["Intro"]</p>
+        <div class="d-grid d-sm-flex justify-content-sm-center gap-2">
+            <a class="btn inquiry" asp-controller="Bill" asp-action="Index">@L["Inquiry"]</a>
+            <a class="btn" asp-controller="Payment" asp-action="History">@L["History"]</a>
+        </div>
+    </header>
+
+    <section class="mt-4 mt-md-5">
+        <h2 class="h5 fw-bold mb-3">@L["Types"]</h2>
+        <ul class="row row-cols-3 g-2 g-md-3 list-unstyled mb-0">
+            <li class="col">
+                <div class="bill-card">
+                    <svg class="power" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M14 2 4 14h7l-1 8 10-12h-7z" />
+                    </svg>
+                    @L["Elektrik"]
+                </div>
+            </li>
+            <li class="col">
+                <div class="bill-card">
+                    <svg class="water" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M12 2C9 6 5 10 5 14a7 7 0 0 0 14 0c0-4-4-8-7-12ZM9 14q0 2 2 3" />
+                    </svg>
+                    @L["Su"]
+                </div>
+            </li>
+            <li class="col">
+                <div class="bill-card">
+                    <svg class="gas" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M12 2c1 5-3 7-3 10-2-1-2-3-2-4-6 8 0 14 5 14 9 0 10-12 0-20ZM12 21q-5-2 0-8 5 6 0 8Z" />
+                    </svg>
+                    @L["Doğalgaz"]
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <section class="mt-4 mt-md-5">
+        <h2 class="h5 fw-bold mb-3">@L["How"]</h2>
+        <ol class="row row-cols-1 row-cols-md-3 g-3 list-unstyled mb-0">
+            <li class="col">@L["Step1"]</li>
+            <li class="col">@L["Step2"]</li>
+            <li class="col">@L["Step3"]</li>
+        </ol>
+    </section>
 </div>

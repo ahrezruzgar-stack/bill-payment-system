@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MockBillProvider/MockBillProvider.csproj" />
+  <Project Path="WebApplication1.Tests/WebApplication1.Tests.csproj" />
+  <Project Path="WebApplication1/WebApplication1.csproj" />
+</Solution>

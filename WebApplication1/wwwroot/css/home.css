@@ -1,0 +1,64 @@
+.payora-home {
+    max-width: 960px;
+    color: var(--payora-navy);
+}
+
+.payora-home h1 { letter-spacing: -.035em; }
+.payora-home p { max-width: 610px; color: #52677c; }
+
+.payora-home .btn {
+    --bs-btn-color: var(--payora-navy);
+    --bs-btn-border-color: var(--payora-navy);
+    --bs-btn-hover-bg: #e0f5f1;
+    --bs-btn-hover-border-color: var(--payora-navy);
+    --bs-btn-hover-color: var(--payora-navy);
+    border-radius: var(--payora-radius);
+    padding: 11px 24px;
+    font-weight: 600;
+}
+.payora-home .inquiry {
+    --bs-btn-bg: var(--payora-navy);
+    --bs-btn-color: var(--payora-white);
+    --bs-btn-hover-bg: var(--payora-dark);
+    --bs-btn-hover-color: var(--payora-white);
+}
+.payora-home .btn:focus-visible { outline: 3px solid var(--payora-teal); outline-offset: 3px; }
+
+.payora-home .bill-card {
+    display: grid;
+    justify-items: center;
+    gap: var(--payora-space);
+    padding: clamp(14px, 2vw, 24px) 0;
+    background: var(--payora-white);
+    border: 1px solid #e1e8ef;
+    border-radius: var(--payora-radius);
+    box-shadow: var(--payora-shadow);
+    font-weight: 600;
+}
+.payora-home svg {
+    width: 46px;
+    height: 46px;
+    padding: 10px;
+    border-radius: var(--payora-radius);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+.payora-home .power { color: #c68a00; background: #fff4d6; }
+.payora-home .water { color: #1368aa; background: #e5f3ff; }
+.payora-home .gas { color: #d45319; background: #ffede5; }
+
+.payora-home ol { counter-reset: step; }
+.payora-home ol li { display: flex; align-items: center; gap: 12px; counter-increment: step; }
+.payora-home ol li::before {
+    content: counter(step);
+    flex: 0 0 34px;
+    line-height: 34px;
+    text-align: center;
+    border-radius: 50%;
+    background: #e0f5f1;
+    color: #09675f;
+    font-weight: 700;
+}
